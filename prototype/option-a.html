@@ -50,6 +50,7 @@
 
   <!-- MÀN 2: TƯƠNG TÁC THEN CHỐT (AI xếp thứ tự, người đặt đồng ý hoặc tự sửa) -->
   <section id="screen2" class="hidden">
+    <button class="back-btn" id="btnBack2">← Quay lại chọn chuyến</button>
     <h1>AI đã so sánh các chuyến</h1>
     <div class="card ai-box">
       <div class="row"><span class="badge ai">Trợ lý AI</span><span class="muted">Xếp theo dữ liệu đang có trên hệ thống</span></div>
@@ -77,6 +78,7 @@
 
   <!-- MÀN 3: KẾT QUẢ & QUYẾT ĐỊNH CỦA NGƯỜI ĐẶT -->
   <section id="screen3" class="hidden">
+    <button class="back-btn" id="btnBack">← Quay lại danh sách</button>
     <h1>Chọn chuyến để gửi cho nhóm</h1>
     <p class="muted">Bạn tự chọn chuyến và tự nhắn cho nhóm. AI không gửi gì thay bạn.</p>
     <div id="finalList"></div>
@@ -92,9 +94,8 @@
       <p><span class="badge ok">Đã chọn</span> <b id="doneName"></b></p>
       <p class="muted">Các bước tiếp theo bạn tự làm: gửi tin cho nhóm, chờ mọi người đồng ý, rồi đặt vé với nhà xe.</p>
     </div>
-    <div class="actions" style="margin-top:12px">
-      <button class="btn primary lg hidden" id="btnConfirm">✓ Chốt chuyến này</button>
-      <button class="btn" id="btnBack">← Quay lại danh sách</button>
+    <div style="margin-top:12px">
+      <button class="btn primary lg block hidden" id="btnConfirm">✓ Chốt chuyến này</button>
     </div>
   </section>
 
@@ -216,6 +217,7 @@
     byId("doneCard").classList.remove("hidden");
   });
   byId("btnBack").addEventListener("click", function () { renderPick(); show(1); });
+  byId("btnBack2").addEventListener("click", function () { renderPick(); show(1); });
 })();
 </script>
 </body>
