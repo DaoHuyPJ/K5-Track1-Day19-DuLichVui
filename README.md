@@ -72,7 +72,17 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 > Mỗi người **tự viết** đoạn của mình: option phụ trách, phần đóng góp vào Human–AI Decision Table, việc hỗ trợ đồng đội.
 
 ### Đào Quang Huy · 2A202603642
-………-
+**Option phụ trách:** Option A. AI chỉ so sánh khi được hỏi, sau đó người dùng xác nhận danh sách AI đưa ra, người dùng chỉnh sửa điểm đón, rồi người dùng tự chốt chuyến.
+
+**Đóng góp vào Human–AI Decision Table (cột A):**
+- *Expectation:* AI làm được: so sánh những chuyến mình chọn, gợi ý điểm đón gần nhất, đánh giá nhà xe. AI không tự nhắn nhóm, không tự đặt vé.
+- *Role & Agency:* AI so sánh xong thì hỏi người đặt có đồng ý với danh sách đã xếp không; AI đưa thông tin, người đặt quyết.
+- *Evidence:* AI xếp theo dữ liệu đang có trên hệ thống; không chắc thì báo là nhà xe A hoặc B chưa chắc chắn vì thiếu dữ liệu.
+- *Control & Recovery:* sửa, bỏ qua, hoàn tác, quay lại làm tay, và gửi phản hồi (feedback) cho hệ thống khi AI sai.
+
+**Hỗ trợ đồng đội:** lập repo và khung file; gửi phân công và tin nhắn hướng dẫn Chặng 3, 4 cho Chủ và Minh; dựng khung prototype chung để B và C dùng lại; sửa Option B cho khớp bảng; bật GitHub Pages để cả nhóm có link test.
+
+*Có dùng Claude (Claude Code) để hỏi gợi mở, viết code prototype và soạn khung file. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
 ### Vũ Văn Chủ · 2A202603873
  Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đang chuẩn bị prototype Option B để nhóm thử chéo; sau đó tôi sẽ điều phối phiên thử với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
