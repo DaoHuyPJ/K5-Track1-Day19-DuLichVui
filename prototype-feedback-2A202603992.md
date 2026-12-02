@@ -1,6 +1,5 @@
 # Prototype Feedback Note · Hoàng Nhật Minh 2A202603992
 
-> **Đổi tên file này** thành `prototype-feedback-<mã học viên của Minh>.md` trước khi nộp.
 > Tự viết ngay sau phiên thử do mình điều phối. Ghi **hành vi thật** trước, diễn giải sau. Không bịa lời hay hành vi của tester.
 
 **Họ tên người phỏng vấn:** Hoàng Nhật Minh · **Tester / Bối cảnh:** P3 · ………
