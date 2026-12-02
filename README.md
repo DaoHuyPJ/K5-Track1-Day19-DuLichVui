@@ -94,6 +94,8 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 
 ## 5. Dữ liệu kiểm thử & Bài học
 
+**Kịch bản thử nghiệm (Chặng 5):** [prototype-link.md → Kịch bản thử nghiệm](prototype-link.md#kịch-bản-thử-nghiệm-chặng-5--test-prompt--observation-focus) (câu hỏi bối cảnh, nhiệm vụ, 7 hành vi quan sát, 6 quy tắc điều phối, 3 câu hỏi cứu hộ). **Link thử:** https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/
+
 ### 5.1 Tóm tắt từng phiên thử
 
 | Người điều phối | Tester | Thứ tự thử | Dữ kiện quan sát chính |
