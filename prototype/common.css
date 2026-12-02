@@ -29,6 +29,17 @@ p { margin: 6px 0; }
 .btn.lg { font-size: 16px; padding: 13px 24px; min-height: 50px; }
 .btn.small { padding: 6px 12px; font-size: 13px; min-height: 34px; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.block { width: 100%; justify-content: center; }
+/* Khối quyết định: 1 nút chính to ở trên, nhóm công cụ chỉnh sửa ở dưới, link báo lỗi nhỏ ở cuối */
+.decision { padding: 18px 20px; }
+.decision-q { font-weight: 700; font-size: 16px; margin: 0 0 12px; }
+.tool-label { font-size: 13px; color: var(--muted); margin: 16px 0 8px; }
+.tool-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.btn.tool { justify-content: center; font-size: 14px; padding: 9px 10px; min-height: 42px; border-width: 1px; }
+@media (max-width: 520px) { .tool-row { grid-template-columns: 1fr; } }
+.report-row { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.link-btn { font: inherit; font-size: 13px; background: none; border: none; color: var(--muted); cursor: pointer; padding: 4px 2px; text-decoration: underline; }
+.link-btn:hover { color: var(--text); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .actions .secondary-group { display: flex; flex-wrap: wrap; gap: 8px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

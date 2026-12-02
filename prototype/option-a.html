@@ -57,19 +57,20 @@
       <div id="uncertain"></div>
     </div>
 
-    <div class="card">
-      <p id="askLine"><b>Bạn có đồng ý với thứ tự này không?</b></p>
-      <div class="actions">
-        <button class="btn primary lg" id="btnAgree">✓ Đồng ý với danh sách này</button>
-        <div class="secondary-group">
-          <button class="btn" id="btnReorder">↕ Tự sắp xếp lại</button>
-          <button class="btn" id="btnUndo">↺ Hoàn tác</button>
-          <button class="btn" id="btnOff">Tắt gợi ý AI</button>
-        </div>
+    <div class="card decision">
+      <p class="decision-q" id="askLine">Bạn có đồng ý với thứ tự này không?</p>
+      <button class="btn primary lg block" id="btnAgree">✓ Đồng ý với danh sách này</button>
+
+      <p class="tool-label">Hoặc tự chỉnh lại</p>
+      <div class="tool-row">
+        <button class="btn tool" id="btnReorder">↕ Tự sắp xếp lại</button>
+        <button class="btn tool" id="btnUndo">↺ Hoàn tác</button>
+        <button class="btn tool" id="btnOff">Tắt gợi ý AI</button>
       </div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn small" id="btnReport">⚑ Báo AI sai</button>
-        <span class="muted hidden" id="reported">Đã gửi phản hồi về hệ thống. Kết quả hiện tại không thay đổi, bạn có thể tự sửa thứ tự.</span>
+
+      <div class="report-row">
+        <span class="muted hidden" id="reported">Đã gửi phản hồi về hệ thống. Kết quả hiện tại không đổi, bạn có thể tự sửa thứ tự.</span>
+        <button class="link-btn" id="btnReport">⚑ Báo AI sai</button>
       </div>
     </div>
   </section>
@@ -97,10 +98,6 @@
     </div>
   </section>
 
-  <div class="footer">
-    <a class="btn" href="index.html">⟲ Về trang đầu</a>
-    <span class="muted">Phương án A</span>
-  </div>
 
   <div class="facilitator">
     <b>THÔNG TIN KIỂM THỬ: OPTION A</b><br>
