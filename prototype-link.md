@@ -5,7 +5,7 @@
 | Option | Người dựng | Link | Công cụ |
 |---|---|---|---|
 | **A** | Đào Quang Huy | ……… *(sau khi bật GitHub Pages: `…/prototype/option-a.html`)* | HTML/CSS/JS, kết quả AI dựng sẵn |
-| **B** | Vũ Văn Chủ | [Bản HTML chạy tại máy](prototype-option-b.html) · link công khai: ……… | HTML / CSS / JavaScript, Codex hỗ trợ |
+| **B** | Vũ Văn Chủ | [Bản HTML chạy tại máy](prototype/option-b.html) · link công khai: ……… | HTML / CSS / JavaScript, Codex hỗ trợ |
 | **C** | Hoàng Nhật Minh | ……… | ……… |
 
 **Trang bắt đầu (bối cảnh chung cho cả 3 option):** ……… *(sau khi bật GitHub Pages: `…/prototype/`)*. Mã nguồn: [`prototype/`](prototype/). Chạy trên máy: mở `prototype/index.html` bằng trình duyệt.
@@ -28,7 +28,7 @@
 - **Điểm cần quan sát:** Tester có kiểm tra nội dung phiếu, số chỗ và số người đã trả lời không? Có nhận ra chuyến nhiều phiếu chưa chắc được cả nhóm đồng ý? Dùng cách nào khi muốn đổi lựa chọn?
 - **Không được giải thích:** Không chỉ nút, không giải thích thay ý nghĩa của cảnh báo hay kết quả; để tester tự tìm cách hoàn thành nhiệm vụ.
 
-> Bản B hiện dùng số liệu chuyến và phản hồi giả lập. Cần cả nhóm thống nhất dữ liệu chung, ghép với A/C và kiểm tra link công khai trước buổi thử.
+> Bản B dùng dữ liệu chuyến chung và phản hồi giả lập. Cần thử chéo A/C, hoàn thiện C và kiểm tra link công khai trước buổi thử.
 
 ### Option C
 - **Kỳ vọng tester sẽ:** ………

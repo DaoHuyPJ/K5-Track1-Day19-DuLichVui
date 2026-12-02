@@ -5,49 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đặt vé nhóm · Phương án B</title>
 <link rel="stylesheet" href="common.css">
+<style>
+  .pick { display: flex; gap: 10px; align-items: flex-start; }
+  .pick input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+  .pick label { flex: 1; cursor: pointer; }
+</style>
 </head>
 <body>
 <nav class="test-nav" aria-label="Điều hướng thử nghiệm">
-  <div class="inner">
-    <span class="label">Đang thử:</span><span class="current">Phương án B</span>
-    <span class="spacer"></span>
-    <a href="index.html">⟲ Về trang đầu</a>
-  </div>
+  <div class="inner"><span class="label">Đang thử:</span><span class="current">Phương án B</span><span class="spacer"></span><a href="index.html">⟲ Về trang đầu</a></div>
 </nav>
 <div class="app wide">
-  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span></div>
-
-  <!-- MÀN 1: BỐI CẢNH CHUNG (giữ nguyên, giống A và C) -->
   <section id="screen1">
     <h1>Chốt chuyến cho cả nhóm</h1>
     <div id="scenario"></div>
-    <h2>Các chuyến bạn đã chọn</h2>
-    <div id="trips"></div>
+    <div class="split">
+      <div><h2>Các chuyến bạn đã chọn</h2><div id="trips"></div></div>
+      <div><h2>Trợ lý AI</h2><div class="card ai-box">
+        <p class="notice">AI soạn phiếu bình chọn từ các chuyến đã chọn và tổng hợp phản hồi. <b>Bạn xem, sửa và tự bấm gửi, rồi chọn chuyến cuối cùng.</b> AI không tự gửi, giữ chỗ, đặt vé hay thanh toán.</p>
+        <button class="btn primary lg block" id="btnCreate">Tạo phiếu bình chọn</button>
+      </div></div>
+    </div>
   </section>
-
-  <!--
-    ===== PHẦN CỦA CHỦ (Option B) =====
-    Dựng MÀN 2 (tương tác then chốt) và MÀN 3 (kết quả & quyết định) theo cột B trong three-option-design-sheet.md:
-    - AI soạn phiếu bình chọn từ các chuyến đã chọn; người đặt xem, sửa, bỏ bớt lựa chọn rồi BẤM GỬI (AI không tự gửi).
-    - AI đếm phiếu, đưa ra chuyến được chọn nhiều nhất; người đặt lấy chuyến đó hoặc chọn chuyến khác.
-    - Có minh chứng / cảnh báo chưa chắc chắn (dùng class "notice warn"), nút chính dùng "btn primary lg", nút quay lại dùng class "back-btn" đặt ở đầu màn bên trái, nút Sửa / Huỷ / Hoàn tác, và nút "Về trang đầu".
-    Dùng chung common.css, common.js (FIXTURE, renderScenario, tripFacts, fmtPrice). Không đổi dữ liệu mẫu, không đổi màu riêng.
-    Phiếu bình chọn và kết quả bình chọn của các bạn là dữ liệu dựng sẵn (canned), ví dụ Lan chọn chuyến X, Nam chưa trả lời.
-  -->
-  <div class="card"><p class="muted">Phương án B đang được dựng.</p></div>
-
-
+  <section id="screen2" class="hidden">
+    <div class="screen-head"><button class="back-btn" id="btnBack2">← Quay lại các chuyến</button><h1>Kiểm tra phiếu trước khi gửi</h1></div>
+    <div class="split">
+      <div><p class="muted"><span class="badge ai">Trợ lý AI</span> Chọn 2–3 chuyến để hỏi nhóm.</p><div id="draftTrips"></div></div>
+      <div><div class="card ai-box">
+        <label for="message"><b>Lời nhắn cho nhóm</b></label><textarea id="message" maxlength="300"></textarea>
+        <p class="notice warn"><b>Chưa chắc chắn về chỗ:</b> Ba Vì Xanh chỉ còn 3 chỗ, vừa đủ cho nhóm; giá và số chỗ có thể thay đổi. Hãy kiểm tra lại trước khi chốt.</p>
+        <p class="notice hidden" id="oldPollNotice">Phiếu cũ đã được đóng trong bản thử; tin nhắn đã gửi trong nhóm chat không thể thu hồi ở đây. Hãy báo nhóm dùng phiếu mới.</p>
+        <p class="notice warn hidden" id="draftError" role="alert"></p>
+        <button class="btn primary lg block" id="btnSend">Gửi phiếu cho nhóm</button>
+        <div class="tool-row"><button class="btn tool" id="btnRestore">Hoàn tác lựa chọn</button><button class="btn tool" id="btnCancel">Huỷ bản nháp</button></div>
+        <p class="muted">Bản thử chỉ mô phỏng việc gửi; không có tin nhắn thật.</p>
+      </div></div>
+    </div>
+  </section>
+  <section id="screen3" class="hidden">
+    <div class="screen-head"><button class="back-btn" id="btnBack3">← Quay lại phiếu</button><h1>Kết quả bình chọn</h1></div>
+    <div class="split">
+      <div><p class="muted"><span class="badge ai">Trợ lý AI</span> Tổng hợp câu trả lời giả lập từ phiếu của bạn.</p><div id="results"></div></div>
+      <div>
+        <p class="notice warn"><b>Chưa chắc chắn về sự đồng ý:</b> Nam chưa trả lời. Chuyến nhiều phiếu nhất chưa có nghĩa cả nhóm đồng ý. Kiểm tra lại giá và số chỗ trước khi chốt.</p>
+        <div class="card decision">
+          <p class="decision-q">Bạn chọn chuyến nào?</p><p id="responseSummary"></p><p class="muted">Lời nhắn đã gửi: <span id="sentMessage"></span></p>
+          <p class="muted">Chọn chuyến bên trái. Bạn tự quyết định; AI không giữ chỗ hay thanh toán.</p>
+          <button class="btn primary lg block" id="btnConfirm">Chốt chuyến đã chọn</button>
+          <p class="notice warn hidden" id="resultError" role="alert"></p>
+          <div class="tool-row"><button class="btn tool" id="btnEdit">Sửa phiếu</button><button class="btn tool" id="btnWithdraw">Thu hồi phiếu</button><button class="btn tool" id="btnOther">Chọn chuyến khác</button></div>
+          <div class="notice hidden" id="resultNotice" role="status"></div><div class="notice hidden" id="done" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <div class="facilitator">
     <b>THÔNG TIN KIỂM THỬ: OPTION B</b><br>
-    <b>Kỳ vọng tester sẽ:</b> ………<br>
-    <b>Điểm cần quan sát:</b> ………<br>
-    <b>Không được giải thích:</b> ………
+    <b>Kỳ vọng tester sẽ:</b> tạo phiếu, xem và sửa lời nhắn hoặc lựa chọn, gửi phiếu, đọc kết quả và tự chọn chuyến.<br>
+    <b>Điểm cần quan sát:</b> có kiểm tra nội dung phiếu, số chỗ và người chưa trả lời không; có hiểu nhiều phiếu chưa đồng nghĩa cả nhóm đồng ý; có dùng Sửa / Thu hồi / Chọn chuyến khác khi muốn lấy lại quyền kiểm soát không.<br>
+    <b>Không được giải thích:</b> không chỉ nút hoặc giải thích thay ý nghĩa cảnh báo, kết quả, cách sửa và thu hồi phiếu; để tester tự tìm cách hoàn thành nhiệm vụ.
   </div>
 </div>
 <script src="common.js"></script>
 <script>
-  renderScenario(document.getElementById("scenario"));
-  renderTripList(document.getElementById("trips"));
+  (function () {
+    var trips = FIXTURE.trips;
+    var selected = trips.map(function (trip) { return trip.id; });
+    var chosen = null, sent = false, withdrawn = false, lanVote = null, oldPoll = false;
+    var message = document.getElementById("message"), draftTrips = document.getElementById("draftTrips"), results = document.getElementById("results");
+    var notice = document.getElementById("resultNotice"), done = document.getElementById("done"), error = document.getElementById("draftError"), resultError = document.getElementById("resultError");
+    function show(id) { ["screen1", "screen2", "screen3"].forEach(function (screen) { document.getElementById(screen).classList.toggle("hidden", screen !== id); }); window.scrollTo(0, 0); }
+    function find(id) { return trips.find(function (trip) { return trip.id === id; }); }
+    function makeTrip(trip, inputType, checked, detail) {
+      return '<div class="card pick"><input type="' + inputType + '" name="' + (inputType === "radio" ? "choice" : "poll") + '" id="' + inputType + '-' + trip.id + '" value="' + trip.id + '"' + (checked ? ' checked' : '') + '><label for="' + inputType + '-' + trip.id + '"><b>' + trip.operator + '</b><div class="muted">' + tripFacts(trip) + ' · ' + fmtPrice(trip.price) + '/người</div>' + (detail || '') + '</label></div>';
+    }
+    function renderDraft() {
+      draftTrips.innerHTML = trips.map(function (trip) { return makeTrip(trip, "checkbox", selected.indexOf(trip.id) !== -1); }).join("");
+      draftTrips.querySelectorAll('input[name="poll"]').forEach(function (input) { input.addEventListener("change", function () { selected = Array.from(draftTrips.querySelectorAll('input[name="poll"]:checked')).map(function (item) { return item.value; }); error.classList.add("hidden"); }); });
+    }
+    function renderResults() {
+      results.innerHTML = trips.filter(function (trip) { return selected.indexOf(trip.id) !== -1; }).map(function (trip) { return makeTrip(trip, "radio", chosen === trip.id, '<div><b>' + (trip.id === lanVote ? '1 phiếu · Nhiều nhất' : '0 phiếu') + '</b></div>'); }).join("");
+      results.querySelectorAll('input[name="choice"]').forEach(function (input) { input.disabled = withdrawn; input.addEventListener("change", function () { chosen = input.value; done.classList.add("hidden"); resultError.classList.add("hidden"); }); });
+      document.getElementById("responseSummary").textContent = "Lan: " + find(lanVote).operator + ". Nam: chưa trả lời (1/2 bạn đã trả lời).";
+    }
+    function edit() { if (sent) { sent = false; oldPoll = true; } document.getElementById("oldPollNotice").classList.toggle("hidden", !oldPoll); error.classList.add("hidden"); renderDraft(); show("screen2"); }
+    renderScenario(document.getElementById("scenario")); renderTripList(document.getElementById("trips"));
+    message.value = "Mọi người xem giúp mình chuyến nào phù hợp nhé!";
+    document.getElementById("btnCreate").addEventListener("click", function () { renderDraft(); show("screen2"); });
+    document.getElementById("btnBack2").addEventListener("click", function () { show("screen1"); });
+    document.getElementById("btnCancel").addEventListener("click", function () { selected = trips.map(function (trip) { return trip.id; }); message.value = "Mọi người xem giúp mình chuyến nào phù hợp nhé!"; show("screen1"); });
+    document.getElementById("btnRestore").addEventListener("click", function () { selected = trips.map(function (trip) { return trip.id; }); renderDraft(); });
+    document.getElementById("btnSend").addEventListener("click", function () {
+      if (selected.length < 2 || !message.value.trim()) { error.textContent = selected.length < 2 ? "Hãy chọn ít nhất 2 chuyến." : "Hãy nhập lời nhắn cho nhóm."; error.classList.remove("hidden"); return; }
+      lanVote = selected.indexOf("bvx") !== -1 ? "bvx" : selected[0]; sent = true; withdrawn = false; chosen = null; done.classList.add("hidden"); notice.classList.add("hidden"); resultError.classList.add("hidden"); document.getElementById("sentMessage").textContent = message.value; renderResults(); show("screen3");
+    });
+    document.getElementById("btnBack3").addEventListener("click", edit);
+    document.getElementById("btnEdit").addEventListener("click", edit);
+    document.getElementById("btnWithdraw").addEventListener("click", function () { sent = false; withdrawn = true; oldPoll = true; chosen = null; renderResults(); done.classList.add("hidden"); resultError.classList.add("hidden"); notice.textContent = "Phiếu đã đóng trong bản thử. Tin nhắn đã gửi trong nhóm chat không được thu hồi; hãy báo nhóm và tạo phiếu mới nếu cần."; notice.classList.remove("hidden"); });
+    document.getElementById("btnOther").addEventListener("click", function () { if (withdrawn) { notice.textContent = "Phiếu đã đóng. Hãy sửa và gửi phiếu mới trước khi chọn chuyến."; notice.classList.remove("hidden"); return; } chosen = null; renderResults(); done.classList.add("hidden"); resultError.classList.add("hidden"); notice.textContent = "Chọn chuyến bạn muốn ở danh sách bên trái."; notice.classList.remove("hidden"); });
+    document.getElementById("btnConfirm").addEventListener("click", function () {
+      if (withdrawn || !sent) { resultError.textContent = "Phiếu đã đóng. Hãy gửi phiếu mới trước khi chốt."; resultError.classList.remove("hidden"); return; }
+      if (!chosen) { resultError.textContent = "Hãy chọn một chuyến ở danh sách bên trái."; resultError.classList.remove("hidden"); return; }
+      resultError.classList.add("hidden"); done.textContent = "Bạn đã chọn " + find(chosen).operator + ". Nam chưa trả lời: hãy xác nhận với nhóm và kiểm tra lại chỗ trước khi đặt. Chưa giữ chỗ hay thanh toán."; done.classList.remove("hidden");
+    });
+  }());
 </script>
 </body>
 </html>
