@@ -73,7 +73,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 ………-
 
 ### Vũ Văn Chủ · 2A202603873
-………
+ Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đang chuẩn bị prototype Option B để nhóm thử chéo; sau đó tôi sẽ điều phối phiên thử với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
 
 ### Hoàng Nhật Minh · 2A202603992
 ………

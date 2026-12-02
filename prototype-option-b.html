@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuLichVui · Chọn chuyến cùng nhóm</title>
+<style>
+  :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1a292c;background:#f2f7f6;font-size:16px;line-height:1.55}*{box-sizing:border-box}body{margin:0}button,textarea,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #feaf48;outline-offset:3px}
+  header{background:#fff;border-bottom:1px solid #dce8e5}.top{max-width:1040px;margin:auto;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;font-size:1.15rem;color:#0a635b;letter-spacing:-.03em}.brand span{display:inline-grid;place-items:center;background:#0d7669;color:white;width:32px;height:32px;border-radius:10px;margin-right:9px}.tag{color:#526c68;font-size:.875rem}.shell{max-width:1040px;margin:0 auto;padding:30px 24px 60px}.progress{display:flex;gap:8px;align-items:center;color:#607773;font-size:.875rem;font-weight:650;margin-bottom:22px}.progress span.active{color:#086b5e}.progress i{height:1px;background:#c5d8d3;width:32px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px}.card{background:white;border:1px solid #dce8e5;border-radius:18px;padding:26px;box-shadow:0 5px 20px #16483a08}.side{height:fit-content;background:#e2f2ed;border:0}.eyebrow{font-size:.8rem;letter-spacing:.09em;font-weight:800;color:#087566;text-transform:uppercase}h1{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.035em;margin:8px 0 10px}h2{font-size:1.15rem;line-height:1.3;margin:0 0 10px}p{margin:0 0 14px}.muted{color:#59716d}.small{font-size:.875rem}.trip-summary{display:flex;gap:14px;flex-wrap:wrap;margin:23px 0;padding:14px 16px;border-radius:12px;background:#f1f7f5;font-weight:650}.trip{border:1px solid #d9e7e2;border-radius:13px;padding:16px;margin:10px 0}.trip-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.trip-title{font-weight:750}.trip-info{color:#526b67;margin-top:4px}.badge{display:inline-block;font-size:.8rem;color:#0b6a5e;background:#e4f5ee;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap}.badge.warn{color:#94500b;background:#fff1d9}.notice{background:#fff7e9;color:#764710;border-left:3px solid #e4a038;border-radius:6px;padding:12px 14px;margin:16px 0;font-size:.9rem}.info{background:#eef7f4;color:#285c50;border-left-color:#3b9d85}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid #b8cfca;color:#23564d;background:white;border-radius:10px;padding:10px 16px;font-weight:700}.btn.primary{background:#087767;border-color:#087767;color:white}.btn:hover{filter:brightness(.96)}.link{background:none;border:0;color:#176c60;padding:0;text-decoration:underline}.side ul{padding-left:19px;margin:8px 0 0}.side li{margin:8px 0}.field{display:block;font-weight:700;margin:20px 0 7px}textarea{display:block;width:100%;min-height:100px;border:1px solid #adc9c1;border-radius:10px;padding:12px;resize:vertical}.choice{display:flex;gap:12px;align-items:flex-start}.choice input{margin-top:5px;width:18px;height:18px;accent-color:#087767}.choice label{flex:1;cursor:pointer}.result-row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e1ebe7;padding:13px 0}.vote{font-weight:750;color:#116d60}.people{margin-top:18px;padding:15px;border-radius:12px;background:#f2f7f5}.error{color:#a52f24;font-weight:650}.footer{margin-top:24px;color:#6c807d;font-size:.875rem}.hidden{display:none!important}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:-1}.shell{padding:20px 15px 40px}.card{padding:20px}.top{padding:14px 16px}.tag{font-size:.8rem}.progress{font-size:.8rem}.progress i{width:12px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><span>✦</span>DuLichVui</div><div class="tag">Chuyến đi cùng bạn bè</div><button class="link" type="button" id="reset">Bắt đầu lại</button></div></header>
+<main class="shell">
+  <div class="progress" aria-label="Các bước"><span id="p1">Chọn chuyến</span><i></i><span id="p2">Duyệt phiếu</span><i></i><span id="p3">Xem kết quả</span></div>
+  <div class="layout"><section class="card" id="content" aria-live="polite"></section><aside class="card side"><div class="eyebrow">Chuyến đi của bạn</div><h2>Hà Nội → Ba Vì</h2><p class="muted">Sáng thứ Bảy · 3 người</p><p class="small">Bạn đang chọn chuyến cho mình và 2 người bạn. Cả nhóm cần thống nhất trước khi đặt.</p><div class="notice info">AI giúp soạn và tổng hợp phiếu. Bạn kiểm tra, gửi và tự quyết định chuyến đi.</div></aside></div>
+  <div class="footer">Dữ liệu và phản hồi trong bản thử này là giả lập. Không gửi tin nhắn, giữ chỗ hoặc thanh toán thật.</div>
+</main>
+<script>
+(() => {
+  const trips = [
+    {id:'a',name:'Nhà xe An Phú',time:'07:00',pickup:'Mỹ Đình',price:'90.000đ',seats:2},
+    {id:'b',name:'Nhà xe Bình Minh',time:'07:30',pickup:'Cầu Giấy',price:'100.000đ',seats:6},
+    {id:'c',name:'Nhà xe Thành Công',time:'08:00',pickup:'Yên Nghĩa',price:'85.000đ',seats:4}
+  ];
+  const content=document.getElementById('content'); let step=1, selected=[], message='', votes=[], chosen=null, previouslySent=false;
+  const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const details=t=>`${t.time} · Đón tại ${t.pickup} · ${t.price}/người`;
+  const badge=t=>`<span class="badge ${t.seats<3?'warn':''}">${t.seats} chỗ còn lại</span>`;
+  const render=()=>{
+    for(let i=1;i<=3;i++) document.getElementById('p'+i).classList.toggle('active',i===step || (step===4&&i===3));
+    if(step===1){
+      content.innerHTML=`<div class="eyebrow">Cùng nhau chọn chuyến</div><h1>Chuyến nào hợp với cả nhóm?</h1><p class="muted">Bạn đã lọc được 3 chuyến. Tạo một phiếu để hỏi ý kiến hai người bạn trước khi quyết định.</p><div class="trip-summary"><span>Hà Nội → Ba Vì</span><span>· Sáng thứ Bảy</span><span>· 3 người</span></div>${trips.map(t=>`<div class="trip"><div class="trip-top"><div><div class="trip-title">${t.name}</div><div class="trip-info">${details(t)}</div></div>${badge(t)}</div></div>`).join('')}<p class="small muted">Thông tin chỗ và giá là dữ liệu mẫu; có thể thay đổi trước khi đặt.</p><div class="actions"><button class="btn primary" id="create">Tạo phiếu bình chọn</button></div>`;
+      document.getElementById('create').onclick=()=>{selected=trips.map(t=>t.id);message='Mọi người xem giúp mình chuyến nào phù hợp nhé!';step=2;render()};
+    } else if(step===2){
+      content.innerHTML=`<div class="eyebrow">AI đã soạn bản nháp</div><h1>Kiểm tra phiếu trước khi gửi</h1><p class="muted">Chỉnh lời nhắn và chọn 2–3 chuyến bạn muốn hỏi nhóm. Phiếu chỉ được gửi khi bạn bấm gửi.</p>${previouslySent?'<div class="notice">Phiếu cũ không được thu hồi. Hãy thông báo với nhóm sử dụng phiếu mới sau khi gửi.</div>':''}<label class="field" for="msg">Lời nhắn cho nhóm</label><textarea id="msg" maxlength="300">${escapeHTML(message)}</textarea><div class="field">Các chuyến trong phiếu</div>${trips.map(t=>`<div class="trip choice"><input type="checkbox" id="trip-${t.id}" value="${t.id}" ${selected.includes(t.id)?'checked':''}><label for="trip-${t.id}"><span class="trip-top"><span><span class="trip-title">${t.name}</span><br><span class="trip-info">${details(t)}</span></span>${badge(t)}</span></label></div>`).join('')}<div class="notice">Nhà xe An Phú chỉ còn 2 chỗ, chưa đủ cho nhóm 3 người. Hãy kiểm tra lại trước khi chốt.</div><p id="error" class="error" role="alert"></p><div class="actions"><button class="btn primary" id="send">Gửi phiếu cho nhóm</button><button class="btn" id="back">Quay lại</button><button class="btn" id="cancel">Huỷ bản nháp</button></div>`;
+      const save=()=>{message=document.getElementById('msg').value;selected=[...content.querySelectorAll('input:checked')].map(x=>x.value)};
+      document.getElementById('send').onclick=()=>{save();if(selected.length<2){document.getElementById('error').textContent='Hãy chọn ít nhất 2 chuyến để tạo phiếu.';return}if(!message.trim()){document.getElementById('error').textContent='Hãy nhập lời nhắn cho nhóm.';return}votes=[selected[0],null];step=3;render()};
+      document.getElementById('back').onclick=()=>{save();step=1;render()};document.getElementById('cancel').onclick=()=>{selected=[];message='';step=1;render()};
+    } else if(step===3){
+      const included=trips.filter(t=>selected.includes(t.id));const count=id=>votes.filter(v=>v===id).length;const max=Math.max(...included.map(t=>count(t.id)));const leaders=included.filter(t=>count(t.id)===max);const waiting=votes.filter(v=>v===null).length;
+      const status=waiting?'Còn người chưa trả lời, chưa thể kết luận cả nhóm đồng ý.':leaders.length>1?'Các chuyến đang đồng phiếu; chưa thể kết luận cả nhóm đồng ý.':'Chuyến nhiều phiếu nhất không tự động có nghĩa cả nhóm đã đồng ý.';
+      content.innerHTML=`<div class="eyebrow">Phiếu đã gửi · giả lập</div><h1>Ý kiến của nhóm</h1><p class="muted">AI tổng hợp phản hồi của hai người bạn. Bạn vẫn là người chọn chuyến cuối cùng.</p><div class="notice">${status}</div><p class="small muted">Số chỗ là dữ liệu mẫu, không có thời điểm cập nhật thực tế; cần kiểm tra lại trước khi chốt.</p>${included.map(t=>`<div class="trip"><div class="trip-top"><div><div class="trip-title">${t.name}</div><div class="trip-info">${details(t)}</div><div class="vote">${count(t.id)} lượt chọn ${max>0&&count(t.id)===max?'· nhiều nhất':''}</div></div>${badge(t)}</div><div class="actions"><button class="btn pick" data-id="${t.id}">Chọn chuyến này</button></div></div>`).join('')}<div class="people"><strong>Phản hồi: ${2-waiting}/2 người bạn</strong><div class="small">Bạn 1: ${escapeHTML(trips.find(t=>t.id===votes[0])?.name||'Chưa trả lời')}<br>Bạn 2: ${escapeHTML(trips.find(t=>t.id===votes[1])?.name||'Chưa trả lời')}</div>${waiting?'<button class="link" id="simulate">Xem phản hồi giả lập tiếp theo</button>':''}</div><div class="actions"><button class="btn" id="edit">Tạo phiếu mới</button><button class="btn" id="manual">Quay lại làm thủ công</button></div>`;
+      content.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{chosen=b.dataset.id;step=4;render()});
+      const sim=document.getElementById('simulate');if(sim)sim.onclick=()=>{votes[1]=selected[0];render()};
+      document.getElementById('edit').onclick=()=>{previouslySent=true;step=2;render()};document.getElementById('manual').onclick=()=>{step=1;render()};
+    } else {
+      const t=trips.find(t=>t.id===chosen);const waiting=votes.some(v=>v===null);
+      content.innerHTML=`<div class="eyebrow">Lựa chọn của bạn</div><h1>Đã chọn ${t.name}</h1><p class="muted">${details(t)}</p><div class="trip">${badge(t)}<p class="small muted" style="margin:10px 0 0">Kiểm tra lại số chỗ, giá và sự đồng ý của cả nhóm trước khi đặt vé.</p></div>${t.seats<3?'<div class="notice">Chuyến này chỉ còn 2 chỗ, chưa đủ cho nhóm 3 người.</div>':''}${waiting?'<div class="notice">Vẫn còn người bạn chưa trả lời; nhóm chưa xác nhận đầy đủ.</div>':''}<p>Đây chỉ là lựa chọn trong bản thử. Vé chưa được giữ, chưa đặt và chưa thanh toán.</p><div class="actions"><button class="btn primary" id="change">Đổi chuyến</button><button class="btn" id="finish">Quay lại đầu</button></div>`;
+      document.getElementById('change').onclick=()=>{step=3;render()};document.getElementById('finish').onclick=reset;
+    }
+  };
+  function reset(){step=1;selected=[];message='';votes=[];chosen=null;previouslySent=false;render()}
+  document.getElementById('reset').onclick=reset;render();
+})();
+</script>
+</body>
+</html>
