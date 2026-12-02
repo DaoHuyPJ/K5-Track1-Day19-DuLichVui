@@ -6,7 +6,7 @@
 |---|---|---|---|
 | **A** | Đào Quang Huy | ……… *(sau khi bật GitHub Pages: `…/prototype/option-a.html`)* | HTML/CSS/JS, kết quả AI dựng sẵn |
 | **B** | Vũ Văn Chủ | [Bản HTML chạy tại máy](prototype/option-b.html) · link công khai: ……… | HTML / CSS / JavaScript, Codex hỗ trợ |
-| **C** | Hoàng Nhật Minh | ……… | ……… |
+| **C** | Hoàng Nhật Minh | [prototype/option-c.html](prototype/option-c.html) · link công khai: ……… *(sau khi bật GitHub Pages: `…/prototype/option-c.html`)* | HTML/CSS/JS, kết quả AI dựng sẵn (giữ chỗ, đồng hồ 15 phút, tin nhắc, câu trả lời của Lan và Nam). Claude hỗ trợ viết code |
 
 **Trang bắt đầu (bối cảnh chung cho cả 3 option):** ……… *(sau khi bật GitHub Pages: `…/prototype/`)*. Mã nguồn: [`prototype/`](prototype/). Chạy trên máy: mở `prototype/index.html` bằng trình duyệt.
 
@@ -31,6 +31,15 @@
 > Bản B dùng dữ liệu chuyến chung và phản hồi giả lập. Cần thử chéo A/C, hoàn thiện C và kiểm tra link công khai trước buổi thử.
 
 ### Option C
-- **Kỳ vọng tester sẽ:** ………
-- **Điểm cần quan sát:** ………
-- **Không được giải thích:** ………
+- **Kỳ vọng tester sẽ:** chọn chuyến mình muốn, đọc thẻ "AI sẽ làm gì", có thể sửa tin nhắc, rồi bấm Bật. Ở màn 2, tester tự đọc được AI đang giữ chuyến nào, vì sao giữ, còn bao lâu và đã nhắc ai. Nếu thấy không ổn thì dùng Huỷ giữ chỗ / Tắt nhắc / Đổi chuyến. Cuối cùng tester tự bấm thanh toán ở màn 3.
+- **Điểm cần quan sát:**
+  - Trước khi bật, tester có đọc hoặc sửa tin nhắc không.
+  - Tester có hiểu "giữ chỗ" khác với "đã mua vé" không, có nhìn đồng hồ 15 phút không.
+  - Tester có đọc nhật ký AI và lý do giữ chỗ không.
+  - Tester phản ứng thế nào khi thấy AI đã nhắn Nam thay mình.
+  - Tester có để ý 2 cảnh báo không: Ba Vì Xanh còn đúng 3 chỗ, và Nam chưa xác nhận.
+  - Nếu tester chọn chuyến khác Lan: có hiểu vì sao AI hỏi lại thay vì tự giữ không.
+  - Tester có tìm thấy các nút Huỷ / Tắt nhắc / Đổi chuyến / Dừng không.
+  - Tester có bất ngờ khi phải tự thanh toán không.
+- **Không được giải thích:** "giữ chỗ" là gì, đồng hồ đếm ngược, dòng "⏩ 24 giờ sau", nhật ký AI, các nút Huỷ giữ chỗ / Tắt nhắc / Đổi chuyến / Dừng chế độ tự động, và vì sao AI không tự thanh toán.
+- **Mở nhanh để kiểm tra:** `option-c.html#s2`, `option-c.html#s3` (giả định tester chọn Ba Vì Xanh).
