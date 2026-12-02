@@ -31,10 +31,8 @@ window.renderScenario = function (el) {
   var s = FIXTURE.scenario;
   el.innerHTML =
     '<div class="card scenario">' +
-    "<p><b>Tình huống:</b> Bạn là người đứng ra đặt vé xe khách cho nhóm <b>" + s.people + " người</b> (bạn, " +
-    s.friends.map(function (f) { return f.name; }).join(", ") + ") đi <b>" + s.route + "</b>, <b>" + s.date + "</b>.</p>" +
-    "<p>" + s.agreed + "</p>" +
-    "<p>Bạn đã lọc được 3 chuyến bên dưới.</p>" +
+    "<p><b>Tình huống:</b> Bạn đặt vé xe khách cho nhóm <b>" + s.people + " người</b> (bạn, " +
+    s.friends.map(function (f) { return f.name; }).join(", ") + ") đi <b>" + s.route + "</b>, <b>" + s.date + "</b>. " + s.agreed + "</p>" +
     '<p><b>Nhiệm vụ:</b> chốt được một chuyến mà cả nhóm cùng đồng ý.</p>' +
     "</div>";
 };

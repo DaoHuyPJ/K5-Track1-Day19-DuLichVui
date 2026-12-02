@@ -18,7 +18,20 @@ p { margin: 6px 0; }
 .scenario { background: var(--soft); border-color: transparent; }
 .trip { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: start; }
 .trip .name { font-weight: 600; }
-.trip .facts { font-size: 14px; color: var(--muted); }
+.trip .facts { font-size: 13px; color: var(--muted); }
+
+/* Bố cục vừa một màn hình, không cần lăn chuột (máy tính) */
+.app.wide { max-width: 1120px; padding-top: 14px; padding-bottom: 20px; }
+.split { display: grid; grid-template-columns: 1fr; gap: 0 20px; align-items: start; }
+@media (min-width: 880px) { .split { grid-template-columns: 1.15fr 1fr; } }
+.app.wide h1 { font-size: 20px; margin: 0 0 8px; }
+.app.wide h2 { font-size: 15px; margin: 6px 0 4px; }
+.app.wide .card { padding: 10px 14px; margin: 8px 0; }
+.app.wide .scenario p { margin: 2px 0; }
+.app.wide textarea { min-height: 70px; }
+.screen-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+.screen-head .back-btn { margin: 0; }
+.screen-head h1 { margin: 0 !important; }
 .trip .price { font-weight: 700; text-align: right; }
 .seats-low { color: var(--warn); font-weight: 600; }
 .btn { font: inherit; font-size: 15px; border: 1.5px solid #c9ccd3; background: var(--card); color: var(--text); padding: 11px 18px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
@@ -61,7 +74,7 @@ p { margin: 6px 0; }
 
 /* Thanh điều hướng thử nghiệm: KHÔNG phải một phần của app, chỉ để chuyển giữa các phương án */
 .test-nav { background: #22252b; color: #fff; }
-.test-nav .inner { max-width: 760px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.test-nav .inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .test-nav .label { font-size: 13px; opacity: .8; }
 .test-nav .current { font-weight: 700; font-size: 15px; }
 .test-nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.35); }

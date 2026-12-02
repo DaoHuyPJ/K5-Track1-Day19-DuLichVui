@@ -23,82 +23,92 @@
     <a href="index.html">⟲ Về trang đầu</a>
   </div>
 </nav>
-<div class="app">
-  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span></div>
+<div class="app wide">
 
   <!-- MÀN 1: BỐI CẢNH CHUNG -->
   <section id="screen1">
     <h1>Chốt chuyến cho cả nhóm</h1>
     <div id="scenario"></div>
-    <h2>Các chuyến bạn đã chọn</h2>
-    <div id="pickList"></div>
-
-    <div class="card ai-box">
-      <div class="row"><span class="badge ai">Trợ lý AI</span></div>
-      <p class="notice" id="aiNote">AI so sánh các chuyến bạn đã chọn (giờ, điểm đón, đánh giá nhà xe, giá) và gợi ý điểm đón tiện cho cả nhóm. <b>AI không nhắn nhóm, không giữ chỗ, không đặt vé.</b></p>
-      <div class="row" style="margin-top:10px">
-        <button class="btn primary lg" id="btnCompare">So sánh các chuyến đã chọn</button>
+    <div class="split">
+      <div>
+        <h2>Các chuyến bạn đã chọn</h2>
+        <div id="pickList"></div>
       </div>
-      <div class="row" style="margin-top:8px">
-        <span class="muted">Hoặc hỏi nhanh:</span>
-        <button class="btn small chip" data-q="fit">Chuyến nào hợp với cả nhóm nhất?</button>
-        <button class="btn small chip" data-q="pickup">Điểm đón nào tiện cho cả nhóm?</button>
+      <div>
+        <h2>Trợ lý AI</h2>
+        <div class="card ai-box">
+          <p class="notice" id="aiNote">AI so sánh các chuyến bạn đã chọn (giờ, điểm đón, đánh giá nhà xe, giá) và gợi ý điểm đón tiện cho cả nhóm. <b>AI không nhắn nhóm, không giữ chỗ, không đặt vé.</b></p>
+          <button class="btn primary lg block" id="btnCompare" style="margin-top:12px">So sánh các chuyến đã chọn</button>
+          <p class="tool-label">Hoặc hỏi nhanh</p>
+          <div class="row">
+            <button class="btn small chip" data-q="fit">Chuyến nào hợp với cả nhóm nhất?</button>
+            <button class="btn small chip" data-q="pickup">Điểm đón nào tiện cho cả nhóm?</button>
+          </div>
+          <p class="muted hidden" id="needPick" style="margin-top:8px">Hãy chọn ít nhất 2 chuyến để AI so sánh.</p>
+        </div>
       </div>
-      <p class="muted hidden" id="needPick" style="margin-top:8px">Hãy chọn ít nhất 2 chuyến để AI so sánh.</p>
     </div>
   </section>
 
   <!-- MÀN 2: TƯƠNG TÁC THEN CHỐT (AI xếp thứ tự, người đặt đồng ý hoặc tự sửa) -->
   <section id="screen2" class="hidden">
-    <button class="back-btn" id="btnBack2">← Quay lại chọn chuyến</button>
-    <h1>AI đã so sánh các chuyến</h1>
-    <div class="card ai-box">
-      <div class="row"><span class="badge ai">Trợ lý AI</span><span class="muted">Xếp theo dữ liệu đang có trên hệ thống</span></div>
-      <div id="rankList" style="margin-top:8px"></div>
-      <div id="uncertain"></div>
+    <div class="screen-head">
+      <button class="back-btn" id="btnBack2">← Quay lại chọn chuyến</button>
+      <h1>AI đã so sánh các chuyến</h1>
     </div>
-
-    <div class="card decision">
-      <p class="decision-q" id="askLine">Bạn có đồng ý với thứ tự này không?</p>
-      <button class="btn primary lg block" id="btnAgree">✓ Đồng ý với danh sách này</button>
-
-      <p class="tool-label">Hoặc tự chỉnh lại</p>
-      <div class="tool-row">
-        <button class="btn tool" id="btnReorder">↕ Tự sắp xếp lại</button>
-        <button class="btn tool" id="btnUndo">↺ Hoàn tác</button>
-        <button class="btn tool" id="btnOff">Tắt gợi ý AI</button>
+    <div class="split">
+      <div>
+        <p class="muted" style="margin:0 0 4px"><span class="badge ai">Trợ lý AI</span> Xếp theo dữ liệu đang có trên hệ thống</p>
+        <div id="rankList"></div>
       </div>
-
-      <div class="report-row">
-        <span class="muted hidden" id="reported">Đã gửi phản hồi về hệ thống. Kết quả hiện tại không đổi, bạn có thể tự sửa thứ tự.</span>
-        <button class="link-btn" id="btnReport">⚑ Báo AI sai</button>
+      <div>
+        <div id="uncertain"></div>
+        <div class="card decision">
+          <p class="decision-q" id="askLine">Bạn có đồng ý với thứ tự này không?</p>
+          <button class="btn primary lg block" id="btnAgree">✓ Đồng ý với danh sách này</button>
+          <p class="tool-label">Hoặc tự chỉnh lại</p>
+          <div class="tool-row">
+            <button class="btn tool" id="btnReorder">↕ Tự sắp xếp lại</button>
+            <button class="btn tool" id="btnUndo">↺ Hoàn tác</button>
+            <button class="btn tool" id="btnOff">Tắt gợi ý AI</button>
+          </div>
+          <div class="report-row">
+            <span class="muted hidden" id="reported">Đã gửi phản hồi về hệ thống. Kết quả hiện tại không đổi, bạn có thể tự sửa thứ tự.</span>
+            <button class="link-btn" id="btnReport">⚑ Báo AI sai</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- MÀN 3: KẾT QUẢ & QUYẾT ĐỊNH CỦA NGƯỜI ĐẶT -->
   <section id="screen3" class="hidden">
-    <button class="back-btn" id="btnBack">← Quay lại danh sách</button>
-    <h1>Chọn chuyến để gửi cho nhóm</h1>
-    <p class="muted">Bạn tự chọn chuyến và tự nhắn cho nhóm. AI không gửi gì thay bạn.</p>
-    <div id="finalList"></div>
-    <div class="card hidden" id="msgCard">
-      <p><b>Tin nhắn bạn sẽ gửi vào nhóm</b> <span class="muted">(bạn tự viết)</span></p>
-      <textarea id="msg" placeholder="Ví dụ: Mình thấy chuyến này ổn, mọi người ok không?"></textarea>
-      <div class="row" style="margin-top:8px">
-        <button class="btn" id="btnCopy">Sao chép tin nhắn</button>
-        <span class="muted hidden" id="copied">Đã sao chép. Bạn dán vào nhóm chat của mình.</span>
+    <div class="screen-head">
+      <button class="back-btn" id="btnBack">← Quay lại danh sách</button>
+      <h1>Chọn chuyến để gửi cho nhóm</h1>
+    </div>
+    <div class="split">
+      <div>
+        <p class="muted" style="margin:0 0 4px">Bạn tự chọn chuyến và tự nhắn cho nhóm. AI không gửi gì thay bạn.</p>
+        <div id="finalList"></div>
+      </div>
+      <div>
+        <div class="card" id="msgCard">
+          <p style="margin-top:0"><b>Tin nhắn bạn sẽ gửi vào nhóm</b> <span class="muted">(bạn tự viết)</span></p>
+          <textarea id="msg" placeholder="Chọn một chuyến bên trái, rồi viết tin nhắn. Ví dụ: Mình thấy chuyến này ổn, mọi người ok không?"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" id="btnCopy">Sao chép tin nhắn</button>
+            <span class="muted hidden" id="copied">Đã sao chép. Bạn dán vào nhóm chat của mình.</span>
+          </div>
+        </div>
+        <button class="btn primary lg block" id="btnConfirm" disabled>✓ Chốt chuyến này</button>
+        <div class="card hidden" id="doneCard">
+          <p style="margin-top:0"><span class="badge ok">Đã chọn</span> <b id="doneName"></b></p>
+          <p class="muted">Các bước tiếp theo bạn tự làm: gửi tin cho nhóm, chờ mọi người đồng ý, rồi đặt vé với nhà xe.</p>
+        </div>
       </div>
     </div>
-    <div class="card hidden" id="doneCard">
-      <p><span class="badge ok">Đã chọn</span> <b id="doneName"></b></p>
-      <p class="muted">Các bước tiếp theo bạn tự làm: gửi tin cho nhóm, chờ mọi người đồng ý, rồi đặt vé với nhà xe.</p>
-    </div>
-    <div style="margin-top:12px">
-      <button class="btn primary lg block hidden" id="btnConfirm">✓ Chốt chuyến này</button>
-    </div>
   </section>
-
 
   <div class="facilitator">
     <b>THÔNG TIN KIỂM THỬ: OPTION A</b><br>
@@ -189,7 +199,7 @@
 
   function renderFinal() {
     chosen = null;
-    byId("msgCard").classList.add("hidden"); byId("doneCard").classList.add("hidden"); byId("btnConfirm").classList.add("hidden");
+    byId("doneCard").classList.add("hidden"); byId("btnConfirm").disabled = true;
     byId("finalList").innerHTML = order.map(function (id, i) {
       var t = trip(id);
       return '<label class="card pick"><input type="radio" name="final" value="' + id + '">' +
@@ -199,8 +209,7 @@
     Array.prototype.forEach.call(byId("finalList").querySelectorAll("input"), function (r) {
       r.addEventListener("change", function () {
         chosen = r.value;
-        byId("msgCard").classList.remove("hidden");
-        byId("btnConfirm").classList.remove("hidden");
+        byId("btnConfirm").disabled = false;
         byId("doneCard").classList.add("hidden");
       });
     });
@@ -218,6 +227,9 @@
   });
   byId("btnBack").addEventListener("click", function () { renderPick(); show(1); });
   byId("btnBack2").addEventListener("click", function () { renderPick(); show(1); });
+
+  // Mở thẳng màn 2 hoặc 3 để nhóm kiểm tra nhanh: option-a.html#s2, option-a.html#s3
+  if (location.hash === "#s2" || location.hash === "#s3") { startCompare(); if (location.hash === "#s3") { renderFinal(); show(3); } }
 })();
 </script>
 </body>
