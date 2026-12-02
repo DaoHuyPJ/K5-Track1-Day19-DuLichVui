@@ -4,11 +4,11 @@
 
 | Option | Người dựng | Link | Công cụ |
 |---|---|---|---|
-| **A** | Đào Quang Huy | ……… *(sau khi bật GitHub Pages: `…/prototype/option-a.html`)* | HTML/CSS/JS, kết quả AI dựng sẵn |
-| **B** | Vũ Văn Chủ | [Bản HTML chạy tại máy](prototype/option-b.html) · link công khai: ……… | HTML / CSS / JavaScript, Codex hỗ trợ |
-| **C** | Hoàng Nhật Minh | [prototype/option-c.html](prototype/option-c.html) · link công khai: ……… *(sau khi bật GitHub Pages: `…/prototype/option-c.html`)* | HTML/CSS/JS, kết quả AI dựng sẵn (giữ chỗ, đồng hồ 15 phút, tin nhắc, câu trả lời của Lan và Nam). Claude hỗ trợ viết code |
+| **A** | Đào Quang Huy | [https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-a.html](https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-a.html) | HTML/CSS/JS, kết quả AI dựng sẵn |
+| **B** | Vũ Văn Chủ | [https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-b.html](https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-b.html) · mã nguồn: [prototype/option-b.html](prototype/option-b.html) | HTML / CSS / JavaScript, Codex hỗ trợ |
+| **C** | Hoàng Nhật Minh | [https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-c.html](https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-c.html) · mã nguồn: [prototype/option-c.html](prototype/option-c.html) | HTML/CSS/JS, kết quả AI dựng sẵn (giữ chỗ, đồng hồ 15 phút, tin nhắc, câu trả lời của Lan và Nam). Claude hỗ trợ viết code |
 
-**Trang bắt đầu (bối cảnh chung cho cả 3 option):** ……… *(sau khi bật GitHub Pages: `…/prototype/`)*. Mã nguồn: [`prototype/`](prototype/). Chạy trên máy: mở `prototype/index.html` bằng trình duyệt.
+**Trang bắt đầu (bối cảnh chung cho cả 3 option):** [https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/](https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/). Mã nguồn: [`prototype/`](prototype/). Chạy trên máy: mở `prototype/index.html` bằng trình duyệt.
 
 **Phần dùng chung (70%):** `prototype/common.css` (giao diện), `prototype/common.js` (dữ liệu mẫu chuyến Hà Nội → Ba Vì, màn bối cảnh). Mỗi option chỉ viết phần riêng trong file `option-*.html` của mình.
 

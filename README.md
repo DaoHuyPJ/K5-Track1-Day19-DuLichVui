@@ -55,11 +55,13 @@
 
 *Chi tiết ở [three-option-design-sheet.md](three-option-design-sheet.md). Link prototype ở [prototype-link.md](prototype-link.md).*
 
+**Trang bắt đầu thử nghiệm:** https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/
+
 | Option | Mức tự trị của AI | Cơ chế (tóm tắt) | Link |
 |---|---|---|---|
-| **A** | Thấp | Người đặt tự chọn chuyến, tự nhắn nhóm, tự chốt. AI chỉ so sánh các chuyến (giá, giờ, điểm đón) và gợi ý điểm đón chung **khi được hỏi** | ……… |
-| **B** | Trung bình | AI soạn **phiếu bình chọn** từ các chuyến người đặt đã lọc. Người đặt sửa rồi bấm gửi vào nhóm. AI đếm phiếu và đưa ra chuyến được chọn nhiều nhất, người đặt chốt | ……… |
-| **C** | Cao | Sau khi phiếu được gửi, AI **tự giữ chỗ tạm** cho chuyến hợp nhất và **tự nhắc** bạn chưa trả lời. Người đặt có thể huỷ giữ chỗ hoặc tắt nhắc, rồi chốt và thanh toán | ……… |
+| **A** | Thấp | Người đặt tự chọn chuyến, tự nhắn nhóm, tự chốt. AI chỉ so sánh các chuyến (giá, giờ, điểm đón) và gợi ý điểm đón chung **khi được hỏi** | [Mở A](https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-a.html) |
+| **B** | Trung bình | AI soạn **phiếu bình chọn** từ các chuyến người đặt đã lọc. Người đặt sửa rồi bấm gửi vào nhóm. AI đếm phiếu và đưa ra chuyến được chọn nhiều nhất, người đặt chốt | [Mở B](https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-b.html) |
+| **C** | Cao | Sau khi phiếu được gửi, AI **tự giữ chỗ tạm** cho chuyến hợp nhất và **tự nhắc** bạn chưa trả lời. Người đặt có thể huỷ giữ chỗ hoặc tắt nhắc, rồi chốt và thanh toán | [Mở C](https://daohuypj.github.io/K5-Track1-Day19-DuLichVui/prototype/option-c.html) |
 
 Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ liệu mẫu (chuyến Hà Nội → Ba Vì cho 3 người, 3 nhà xe). Ở cả 3, **chốt chuyến và thanh toán luôn là việc của người đặt**.
 
