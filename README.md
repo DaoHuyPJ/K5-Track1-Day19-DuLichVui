@@ -27,11 +27,27 @@
 
 ## 2. Hypothesis Problem
 
-> Khi **[Situation]** ………, **[User]** ……… gặp khó khi **[Job]** ……… bởi vì **[Barrier]** ………, dẫn đến **[Consequence]** ………
+**Insight điểm tựa (Insight 1, Lab 17):** người đặt vé cho chuyến đi chung gửi lựa chọn cho người đi cùng rồi chờ xác nhận mới chốt. Hành vi này lặp lại ở cả 2 người được phỏng vấn.
 
-**Bằng chứng từ Lab 17** (trích từ Insight Summary): ………
+> **Khi** đặt vé xe khách cho một chuyến đi chung với bạn bè và đã tìm được vài chuyến phù hợp, **người đứng ra đặt vé cho cả nhóm** gặp khó khi **chốt được một chuyến mà cả nhóm cùng đồng ý** (hợp giờ, điểm đón và mức giá đã thống nhất), **bởi vì** phải hỏi và chờ từng người xác nhận, do người đặt không tự biết chuyến đó có hợp với cả nhóm hay không, **dẫn đến** việc chốt kéo dài nhiều ngày, phải xem lại vé nhiều lần, và *(giả định, chưa chứng minh)* có thể lỡ chuyến hoặc hết chỗ khiến lịch trình bị đảo lộn.
 
-**Ẩn số then chốt buổi thử hôm nay cần trả lời:** ………
+| Thành tố | Nội dung |
+|---|---|
+| Situation | Đặt vé xe khách cho một chuyến đi chung với bạn bè, đã tìm được vài chuyến phù hợp |
+| User | Người đứng ra đặt vé cho cả nhóm |
+| Job | Chốt được một chuyến mà cả nhóm cùng đồng ý (hợp giờ, điểm đón và mức giá đã thống nhất) |
+| Barrier | Phải hỏi và chờ từng người xác nhận, vì người đặt không tự biết chuyến đó có hợp với cả nhóm hay không |
+| Consequence | **Đã thấy:** việc chốt kéo dài 2–3 ngày, xem lại vé 2–4 lần, có lúc thay đổi ý định trong lúc chờ. **Giả định:** có thể lỡ chuyến hoặc hết chỗ, lịch trình bị đảo lộn |
+
+**Bằng chứng từ Lab 17** (trích từ Insight Summary):
+- P1: "Mình tìm vé sau đó sẽ gửi cho các bạn để thống nhất" [02:15]
+- P2: thấy chuyến ổn nhưng "chưa đặt thì chưa biết bạn đừng có đi cùng đợt không" [03:20] *(transcript tự động, giữ nguyên lỗi nhận dạng; nghĩa: chưa biết bạn có đi cùng được không)*
+- Khoảng chờ: P1 "chắc rơi khoảng độ tầm 3 ngày" [00:41], "tầm 3 đến 4 lần" [01:57]; P2 "khoảng 2 ngày" [01:48], "Chắc là 2-3 lần" [02:48]
+- Ràng buộc từ Insight 2: với xe khách, giá không phải điều khiến họ chần chừ, nên cả 3 option không xoay quanh việc canh giá giảm.
+
+**Ẩn số then chốt buổi thử hôm nay cần trả lời:**
+- **Chính:** người đặt vé muốn AI làm tới đâu (chỉ gợi ý, soạn tin gửi nhóm giúp, hay tự giữ chỗ và nhắc nhóm), và có tin để AI tự giữ chỗ không.
+- **Phụ:** việc chờ người đi cùng có thật sự làm lỡ chuyến hay hết chỗ không. Thăm dò bằng câu hỏi bối cảnh ở đầu phiên thử; phần chưa rõ ghi vào Still Unproven.
 
 ---
 
