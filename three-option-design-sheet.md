@@ -27,7 +27,7 @@
 | **Situation** | Chuyến đi chung với 2 người bạn, đã lọc được 3 chuyến phù hợp |
 | **Task** | Chốt được một chuyến mà cả nhóm cùng đồng ý |
 | **Desired Outcome** | Có một chuyến được chốt, hợp giờ, điểm đón và mức giá cả nhóm đã thống nhất |
-| **Content / Data Fixture** | Chuyến Hà Nội → Ba Vì, sáng thứ Bảy, 3 người, 3 nhà xe khác nhau ở giờ chạy, điểm đón, giá và số chỗ còn lại. Chuyến hợp nhất chỉ còn 2 chỗ (để thăm dò ẩn số phụ: việc chờ có làm mất chỗ không). *Dữ liệu giả lập, dựa theo câu chuyện thật của P1 ở Lab 17.* |
+| **Content / Data Fixture** | Chuyến Hà Nội → Ba Vì, sáng thứ Bảy, 3 người, 3 nhà xe khác nhau ở giờ chạy, điểm đón, giá và số chỗ còn lại. Chuyến hợp nhất (Ba Vì Xanh) chỉ còn 3 chỗ, vừa đủ cho 3 người (để thăm dò ẩn số phụ: việc chờ có làm mất chỗ không). Dữ liệu cụ thể nằm trong `prototype/common.js`. *Dữ liệu giả lập, dựa theo câu chuyện thật của P1 ở Lab 17.* |
 
 ### 🔀 Khác nhau giữa A / B / C (30%)
 

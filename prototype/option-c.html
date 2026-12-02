@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt vé nhóm · Phương án C</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span><span class="tag">Phương án C</span></div>
+
+  <!-- MÀN 1: BỐI CẢNH CHUNG (giữ nguyên, giống A và B) -->
+  <section id="screen1">
+    <h1>Chốt chuyến cho cả nhóm</h1>
+    <div id="scenario"></div>
+    <h2>Các chuyến bạn đã chọn</h2>
+    <div id="trips"></div>
+  </section>
+
+  <!--
+    ===== PHẦN CỦA MINH (Option C) =====
+    Dựng MÀN 2 (tương tác then chốt) và MÀN 3 (kết quả & quyết định) theo cột C trong three-option-design-sheet.md:
+    - Sau khi phiếu được gửi mà nhóm chưa trả lời đủ, AI TỰ giữ chỗ tạm cho chuyến hợp nhất và TỰ nhắc bạn chưa trả lời.
+    - Người đặt thấy rõ: AI đang giữ chuyến nào, vì sao, còn bao lâu hết giữ, đã nhắc ai.
+    - Nút Huỷ giữ chỗ, Tắt nhắc, Đổi chuyến; chốt chuyến và THANH TOÁN luôn do người đặt bấm (AI không tự trả tiền).
+    - Nút "Về trang đầu".
+    Dùng chung common.css, common.js (FIXTURE, renderScenario, tripFacts, fmtPrice). Không đổi dữ liệu mẫu, không đổi màu riêng.
+    Trạng thái giữ chỗ, đồng hồ đếm ngược và tin nhắc là dữ liệu dựng sẵn (canned).
+  -->
+  <div class="card"><p class="muted">Phương án C đang được dựng.</p></div>
+
+  <div class="footer">
+    <a class="btn" href="index.html">⟲ Về trang đầu</a>
+    <span class="muted">Phương án C</span>
+  </div>
+
+  <div class="facilitator">
+    <b>THÔNG TIN KIỂM THỬ: OPTION C</b><br>
+    <b>Kỳ vọng tester sẽ:</b> ………<br>
+    <b>Điểm cần quan sát:</b> ………<br>
+    <b>Không được giải thích:</b> ………
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+  renderScenario(document.getElementById("scenario"));
+  renderTripList(document.getElementById("trips"));
+</script>
+</body>
+</html>

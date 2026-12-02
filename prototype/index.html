@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt vé nhóm · Prototype</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="app">
+  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span><span class="tag">Prototype thử nghiệm</span></div>
+  <h1>Chốt chuyến cho cả nhóm</h1>
+  <div id="scenario"></div>
+  <h2>3 chuyến bạn đã lọc</h2>
+  <div id="trips"></div>
+
+  <h2>Thử từng phương án</h2>
+  <p class="muted">Người điều phối sẽ cho bạn biết thử phương án nào trước. Làm xong mỗi phương án, bấm "Về trang đầu".</p>
+  <div class="row">
+    <a class="btn primary" href="option-a.html">Phương án A</a>
+    <a class="btn primary" href="option-b.html">Phương án B</a>
+    <a class="btn primary" href="option-c.html">Phương án C</a>
+  </div>
+
+  <div class="facilitator">
+    <b>Ghi chú điều phối (tester không thấy):</b> thứ tự thử: tester của Huy A→B→C · tester của Chủ B→C→A · tester của Minh C→A→B.
+    Đọc lời mở đầu chuẩn, hỏi câu bối cảnh, giao nhiệm vụ "chốt được một chuyến mà cả nhóm cùng đồng ý". Không chỉ vào nút bấm.
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+  renderScenario(document.getElementById("scenario"));
+  renderTripList(document.getElementById("trips"));
+</script>
+</body>
+</html>
