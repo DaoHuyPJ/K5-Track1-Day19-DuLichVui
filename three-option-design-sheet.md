@@ -57,13 +57,19 @@
 
 | Trụ cột | Option A | Option B | Option C |
 |---|---|---|---|
-| **1. Expectation:** người dùng hiểu năng lực và giới hạn của AI bằng cách nào? | ……… | ……… | ……… |
-| **2. Role & Agency:** AI Act, Ask hay Don't Act ở thời điểm then chốt? Vì sao? | ……… | ……… | ……… |
-| **3. Evidence:** căn cứ và độ bất định được giao diện thể hiện ra sao? | ……… | ……… | ……… |
-| **4. Control & Recovery:** người dùng sửa, hoàn tác, dừng và phục hồi khi AI sai bằng cách nào? | ……… | ……… | ……… |
+| **1. Expectation:** người dùng hiểu năng lực và giới hạn của AI bằng cách nào? | Ngay dưới ô hỏi AI có dòng ghi chú: *"AI so sánh các chuyến bạn đã chọn (giờ, điểm đón, đánh giá nhà xe, giá) và gợi ý điểm đón tiện cho cả nhóm. AI không nhắn nhóm, không giữ chỗ, không đặt vé."* Nút chính ghi rõ việc AI làm: **"So sánh các chuyến đã chọn"**. | ……… | ……… |
+| **2. Role & Agency:** AI Act, Ask hay Don't Act ở thời điểm then chốt? Vì sao? | **Act:** tự so sánh và xếp thứ tự các chuyến người đặt đã chọn (chỉ hiện thông tin, không tác động ra ngoài). **Ask:** hỏi *"Bạn có đồng ý với thứ tự này không?"*; người đặt đồng ý hoặc tự đổi thứ tự. **Don't Act:** chọn chuyến, nhắn nhóm, giữ chỗ, đặt vé đều do người đặt tự quyết. *Vì sao:* chọn chuyến cho cả nhóm liên quan tới tiền và lịch của nhiều người. | ……… | ……… |
+| **3. Evidence:** căn cứ và độ bất định được giao diện thể hiện ra sao? | AI xếp thứ tự dựa trên dữ liệu đang có trên hệ thống (giờ chạy, điểm đón, đánh giá nhà xe, giá, số chỗ còn lại). Mỗi chuyến hiện kèm các dữ liệu này để người đặt tự đối chiếu. Khi thiếu dữ liệu, AI báo rõ, ví dụ: *"Nhà xe A hoặc B: chưa chắc chắn vì thiếu đánh giá"* hoặc *"chưa biết điểm đón nào gần nhóm hơn vì thiếu vị trí của các bạn"*. | ……… | ……… |
+| **4. Control & Recovery:** người dùng sửa, hoàn tác, dừng và phục hồi khi AI sai bằng cách nào? | **Sửa:** tự kéo đổi thứ tự các chuyến, sửa điểm đón. **Bỏ qua:** tắt gợi ý của AI, tiếp tục tự chọn. **Hoàn tác:** quay lại thứ tự ban đầu trước khi AI xếp. **Làm tay:** nếu AI sai hẳn, người đặt quay về danh sách các chuyến để tự chọn; những chuyến đã chọn **không bị mất**. **Báo sai:** nút gửi phản hồi về hệ thống khi AI so sánh hoặc xếp sai. | ……… | ……… |
 
-**Cost of Failure** (nếu AI sai thì người dùng mất gì, có dễ phát hiện không): ………
+**Cost of Failure** (nếu AI sai thì người dùng mất gì, có dễ phát hiện không):
+- **Option A:** AI ghi nhầm điểm đón, hoặc xếp lên đầu một chuyến gần hết chỗ, khiến người đặt có thể gửi nhầm chuyến cho nhóm. Lỗi này dễ thấy, vì thông tin từng chuyến hiện ngay cạnh nhau để người đặt tự đối chiếu.
+- **Option B:** ………
+- **Option C:** ………
 
 ### Rà soát dữ liệu và phản hồi (nếu có liên quan)
-- **Tác động của phản hồi** (Like / Dislike có làm AI đổi ngay, lưu cho lần sau, hay chỉ gửi về đội kỹ thuật): ………
+- **Tác động của phản hồi** (Like / Dislike có làm AI đổi ngay, lưu cho lần sau, hay chỉ gửi về đội kỹ thuật):
+  - **Option A:** nút "Báo sai" gửi phản hồi về hệ thống (đội kỹ thuật) để sửa dữ liệu hoặc cách xếp; **không** làm thay đổi kết quả ngay trong phiên. Trong phiên, người đặt tự sửa bằng các nút ở dòng 4.
+  - **Option B:** ………
+  - **Option C:** ………
 - **Quyền riêng tư** (dữ liệu cá nhân nào được dùng, người dùng có thể rút quyền hoặc xoá không): ………
