@@ -20,8 +20,8 @@
 
 ### Option A
 - **Kỳ vọng tester sẽ:** chọn các chuyến, bấm so sánh, đọc lý do AI xếp thứ tự, tự quyết định đồng ý hay tự sắp lại, rồi tự chọn chuyến và tự viết tin nhắn cho nhóm.
-- **Điểm cần quan sát:** có đọc dòng ghi chú "AI không nhắn nhóm, không giữ chỗ, không đặt vé" không · có đọc cảnh báo "chưa chắc chắn" (Minh Phát thiếu đánh giá, Nam chưa chia sẻ vị trí) không · có để ý Ba Vì Xanh chỉ còn 3 chỗ, vừa đủ 3 người không · có dùng Tự sắp xếp / Hoàn tác / Tắt gợi ý / Báo sai không · có thấy phiền khi phải tự viết tin nhắn không.
-- **Không được giải thích:** các nút "Tự sắp xếp lại", "Hoàn tác", "Tắt gợi ý AI", "Báo AI sai"; huy hiệu "Trợ lý AI"; vì sao AI không tự gửi tin.
+- **Điểm cần quan sát:** có đọc dòng ghi chú "AI không nhắn nhóm, không giữ chỗ, không đặt vé" không · có đọc cảnh báo "chưa chắc chắn" (Minh Phát thiếu đánh giá, Nam chưa chia sẻ vị trí) không · có để ý Ba Vì Xanh chỉ còn 3 chỗ, vừa đủ 3 người không · có trả lời câu AI hỏi "Nam đón ở khu nào?" không · có dùng Sửa điểm đón / Tự sắp xếp / Hoàn tác / Tắt gợi ý / Báo sai không · có thấy phiền khi phải tự viết tin nhắn không.
+- **Không được giải thích:** câu AI hỏi về vị trí của Nam, nút "Sửa điểm đón", các nút "Tự sắp xếp lại", "Hoàn tác", "Tắt gợi ý AI", "Báo AI sai"; huy hiệu "Trợ lý AI"; vì sao AI không tự gửi tin.
 
 ### Option B
 - **Kỳ vọng tester sẽ:** Xem các chuyến, tạo và duyệt phiếu, gửi, xem phản hồi rồi tự chọn chuyến hoặc quay lại xử lý.

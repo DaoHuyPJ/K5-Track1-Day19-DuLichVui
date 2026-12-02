@@ -63,6 +63,7 @@
       </div>
       <div>
         <div id="uncertain"></div>
+        <div id="pickupBox"></div>
         <div class="card decision">
           <p class="decision-q" id="askLine">Bạn có đồng ý với thứ tự này không?</p>
           <button class="btn primary lg block" id="btnAgree">✓ Đồng ý với danh sách này</button>
@@ -113,8 +114,8 @@
   <div class="facilitator">
     <b>THÔNG TIN KIỂM THỬ: OPTION A</b><br>
     <b>Kỳ vọng tester sẽ:</b> chọn các chuyến, bấm so sánh, đọc lý do AI xếp thứ tự, tự quyết định đồng ý hay tự sắp lại, rồi tự chọn chuyến và tự viết tin nhắn cho nhóm.<br>
-    <b>Điểm cần quan sát:</b> có đọc dòng ghi chú AI không làm gì không · có đọc cảnh báo "chưa chắc chắn" (Minh Phát thiếu đánh giá, Nam chưa chia sẻ vị trí) không · có để ý Ba Vì Xanh chỉ còn 3 chỗ, vừa đủ 3 người không · có dùng Tự sắp xếp / Hoàn tác / Tắt gợi ý / Báo sai không · có thấy phiền khi phải tự viết tin nhắn không.<br>
-    <b>Không được giải thích:</b> nút "Tự sắp xếp lại", "Hoàn tác", "Tắt gợi ý AI", "Báo AI sai", ý nghĩa huy hiệu "Trợ lý AI", vì sao AI không tự gửi tin.
+    <b>Điểm cần quan sát:</b> có đọc dòng ghi chú AI không làm gì không · có đọc cảnh báo "chưa chắc chắn" (Minh Phát thiếu đánh giá, Nam chưa chia sẻ vị trí) không · có để ý Ba Vì Xanh chỉ còn 3 chỗ, vừa đủ 3 người không · có trả lời câu AI hỏi "Nam đón ở khu nào?" không · có dùng Sửa điểm đón / Tự sắp xếp / Hoàn tác / Tắt gợi ý / Báo sai không · có thấy phiền khi phải tự viết tin nhắn không.<br>
+    <b>Không được giải thích:</b> câu AI hỏi về vị trí của Nam, nút "Sửa điểm đón", nút "Tự sắp xếp lại", "Hoàn tác", "Tắt gợi ý AI", "Báo AI sai", ý nghĩa huy hiệu "Trợ lý AI", vì sao AI không tự gửi tin.
   </div>
 </div>
 
@@ -180,8 +181,8 @@
     }).join("");
     var u = [];
     if (order.indexOf("mp") >= 0) u.push("<b>Chưa chắc chắn về Nhà xe Minh Phát:</b> thiếu đánh giá từ khách đã đi.");
-    u.push("<b>Chưa chắc chắn về điểm đón chung:</b> Nam chưa chia sẻ vị trí. AI mới tính theo vị trí của Lan (Cầu Giấy).");
     byId("uncertain").innerHTML = aiOn ? u.map(function (x) { return '<p class="notice warn">' + x + "</p>"; }).join("") : "";
+    renderPickup();
     byId("askLine").innerHTML = aiOn ? "<b>Bạn có đồng ý với thứ tự này không?</b>" : "<b>Đã tắt gợi ý AI.</b> Bạn tự sắp xếp và chọn.";
     Array.prototype.forEach.call(byId("rankList").querySelectorAll("[data-up]"), function (b) {
       b.addEventListener("click", function () { var i = +b.dataset.up; var x = order[i - 1]; order[i - 1] = order[i]; order[i] = x; renderRank(); });
@@ -189,6 +190,59 @@
     Array.prototype.forEach.call(byId("rankList").querySelectorAll("[data-down]"), function (b) {
       b.addEventListener("click", function () { var i = +b.dataset.down; var x = order[i + 1]; order[i + 1] = order[i]; order[i] = x; renderRank(); });
     });
+  }
+
+  // ---- Điểm đón chung: AI hỏi lại khi thiếu thông tin (vị trí của Nam), người đặt có thể tự sửa ----
+  var AREAS = ["Cầu Giấy", "Mỹ Đình", "Hà Đông"];
+  var PICKUP_BY_AREA = { "Cầu Giấy": "Cầu Giấy (gần ĐH Quốc gia)", "Mỹ Đình": "Bến xe Mỹ Đình", "Hà Đông": "Bến xe Hà Đông" };
+  var namArea = null;        // câu trả lời của người đặt cho câu hỏi của AI
+  var pickupOverride = null; // điểm đón người đặt tự sửa
+  var editingPickup = false;
+
+  function aiPickup() {
+    if (!namArea) return { text: "Cầu Giấy (gần ĐH Quốc gia)", why: "mới tính theo vị trí của Lan" };
+    if (namArea === "Cầu Giấy") return { text: "Cầu Giấy (gần ĐH Quốc gia)", why: "cả Lan và Nam đều ở Cầu Giấy" };
+    return { text: "Cầu Giấy (gần Lan) hoặc " + PICKUP_BY_AREA[namArea] + " (gần Nam)", why: "Lan và Nam ở hai khu khác nhau, chưa có điểm đón tiện cho cả hai" };
+  }
+
+  function renderPickup() {
+    var box = byId("pickupBox");
+    if (!aiOn && !pickupOverride) { box.innerHTML = ""; return; }
+    var html = "";
+    if (editingPickup) {
+      html = '<div class="card"><p style="margin-top:0"><b>📍 Sửa điểm đón chung</b></p>' +
+        '<div class="row">' + AREAS.map(function (a) {
+          return '<button class="btn small" data-setpickup="' + a + '">' + PICKUP_BY_AREA[a] + "</button>";
+        }).join("") + '</div><div class="row" style="margin-top:8px"><button class="link-btn" id="pickupCancel">Huỷ sửa</button></div></div>';
+    } else if (pickupOverride) {
+      html = '<div class="card"><p style="margin:0"><b>📍 Điểm đón bạn chọn:</b> ' + PICKUP_BY_AREA[pickupOverride] +
+        ' <span class="badge ok">Bạn đã sửa</span></p><div class="row" style="margin-top:6px">' +
+        '<button class="btn small" id="pickupEdit">Sửa điểm đón</button><button class="link-btn" id="pickupReset">Dùng lại gợi ý của AI</button></div></div>';
+    } else if (!namArea) {
+      html = '<div class="notice warn" style="margin-top:0"><b>Chưa chắc chắn về điểm đón chung:</b> Nam chưa chia sẻ vị trí. AI mới tính theo vị trí của Lan (Cầu Giấy).' +
+        '<div style="margin-top:8px"><b>AI hỏi bạn: Nam đón ở khu nào?</b></div><div class="row" style="margin-top:6px">' +
+        AREAS.map(function (a) { return '<button class="btn small" data-nam="' + a + '">' + a + "</button>"; }).join("") +
+        '<button class="btn small" id="pickupEdit">Sửa điểm đón</button></div></div>';
+    } else {
+      var p = aiPickup();
+      html = '<div class="card"><p style="margin:0"><b>📍 Điểm đón AI gợi ý:</b> ' + p.text + '</p><p class="muted" style="margin:4px 0 0">Vì ' + p.why +
+        ". AI không tự đổi thứ tự các chuyến; bạn có thể tự sắp xếp lại.</p>" +
+        '<div class="row" style="margin-top:6px"><button class="btn small" id="pickupEdit">Sửa điểm đón</button>' +
+        '<button class="link-btn" id="namReset">Trả lời lại vị trí của Nam</button></div></div>';
+    }
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-nam]"), function (b) { b.addEventListener("click", function () { namArea = b.dataset.nam; renderPickup(); }); });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-setpickup]"), function (b) { b.addEventListener("click", function () { pickupOverride = b.dataset.setpickup; editingPickup = false; renderPickup(); }); });
+    var on = function (id, fn) { var el = byId(id); if (el) el.addEventListener("click", fn); };
+    on("pickupEdit", function () { editingPickup = true; renderPickup(); });
+    on("pickupCancel", function () { editingPickup = false; renderPickup(); });
+    on("pickupReset", function () { pickupOverride = null; renderPickup(); });
+    on("namReset", function () { namArea = null; renderPickup(); });
+  }
+
+  function chosenPickupText() {
+    if (pickupOverride) return PICKUP_BY_AREA[pickupOverride] + " (bạn đã sửa)";
+    return null;
   }
 
   byId("btnReorder").addEventListener("click", function () { reorderMode = !reorderMode; byId("btnReorder").textContent = reorderMode ? "✓ Xong sắp xếp" : "↕ Tự sắp xếp lại"; renderRank(); });
@@ -222,7 +276,8 @@
   });
   byId("btnConfirm").addEventListener("click", function () {
     if (!chosen) return;
-    byId("doneName").textContent = trip(chosen).operator + " · " + trip(chosen).time + " · " + trip(chosen).pickup;
+    byId("doneName").textContent = trip(chosen).operator + " · " + trip(chosen).time + " · " + trip(chosen).pickup +
+      (chosenPickupText() ? " · Điểm đón nhóm: " + chosenPickupText() : "");
     byId("doneCard").classList.remove("hidden");
   });
   byId("btnBack").addEventListener("click", function () { renderPick(); show(1); });
