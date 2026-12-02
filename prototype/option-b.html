@@ -30,7 +30,7 @@
   <section id="screen2" class="hidden">
     <div class="screen-head"><button class="back-btn" id="btnBack2">← Quay lại các chuyến</button><h1>Kiểm tra phiếu trước khi gửi</h1></div>
     <div class="split">
-      <div><p class="muted"><span class="badge ai">Trợ lý AI</span> Chọn 2–3 chuyến để hỏi nhóm.</p><div id="draftTrips"></div></div>
+      <div><p class="muted"><span class="badge ai">Trợ lý AI</span> Chọn 2–3 chuyến để hỏi nhóm. · Số chỗ và giá cập nhật lúc <b class="updatedAt"></b></p><div id="draftTrips"></div></div>
       <div><div class="card ai-box">
         <label for="message"><b>Lời nhắn cho nhóm</b></label><textarea id="message" maxlength="300"></textarea>
         <p class="notice warn"><b>Chưa chắc chắn về chỗ:</b> Ba Vì Xanh chỉ còn 3 chỗ, vừa đủ cho nhóm; giá và số chỗ có thể thay đổi. Hãy kiểm tra lại trước khi chốt.</p>
@@ -39,13 +39,14 @@
         <button class="btn primary lg block" id="btnSend">Gửi phiếu cho nhóm</button>
         <div class="tool-row"><button class="btn tool" id="btnRestore">Hoàn tác lựa chọn</button><button class="btn tool" id="btnCancel">Huỷ bản nháp</button></div>
         <p class="muted">Bản thử chỉ mô phỏng việc gửi; không có tin nhắn thật.</p>
+        <div class="report-row"><button class="link-btn manualLink">✎ Không dùng phiếu, tự nhắn nhóm</button></div>
       </div></div>
     </div>
   </section>
   <section id="screen3" class="hidden">
     <div class="screen-head"><button class="back-btn" id="btnBack3">← Quay lại phiếu</button><h1>Kết quả bình chọn</h1></div>
     <div class="split">
-      <div><p class="muted"><span class="badge ai">Trợ lý AI</span> Tổng hợp câu trả lời giả lập từ phiếu của bạn.</p><div id="results"></div></div>
+      <div><p class="muted"><span class="badge ai">Trợ lý AI</span> Tổng hợp câu trả lời giả lập từ phiếu của bạn. · Số chỗ và giá cập nhật lúc <b class="updatedAt"></b></p><div id="results"></div></div>
       <div>
         <p class="notice warn"><b>Chưa chắc chắn về sự đồng ý:</b> Nam chưa trả lời. Chuyến nhiều phiếu nhất chưa có nghĩa cả nhóm đồng ý. Kiểm tra lại giá và số chỗ trước khi chốt.</p>
         <div class="card decision">
@@ -55,14 +56,30 @@
           <p class="notice warn hidden" id="resultError" role="alert"></p>
           <div class="tool-row"><button class="btn tool" id="btnEdit">Sửa phiếu</button><button class="btn tool" id="btnWithdraw">Thu hồi phiếu</button><button class="btn tool" id="btnOther">Chọn chuyến khác</button></div>
           <div class="notice hidden" id="resultNotice" role="status"></div><div class="notice hidden" id="done" role="status"></div>
+          <div class="report-row"><button class="link-btn manualLink">✎ Không dùng phiếu, tự nhắn nhóm</button></div>
         </div>
       </div>
+    </div>
+  </section>
+  <!-- Đường quay về làm tay: người đặt bỏ phiếu, tự nhắn nhóm và tự chốt (Control & Recovery của Option B) -->
+  <section id="screenManual" class="hidden">
+    <div class="screen-head"><button class="back-btn" id="btnBackManual">← Quay lại phiếu</button><h1>Tự nhắn nhóm</h1></div>
+    <div class="split">
+      <div><p class="muted">Các chuyến bạn đã chọn (số chỗ và giá cập nhật lúc <b class="updatedAt"></b>):</p><div id="manualTrips"></div></div>
+      <div><div class="card">
+        <p style="margin-top:0"><b>Tin nhắn bạn tự gửi vào nhóm</b></p>
+        <textarea id="manualMsg" placeholder="Ví dụ: Mình định đi Ba Vì Xanh 7h15, đón Cầu Giấy. Mọi người ok không?"></textarea>
+        <button class="btn primary lg block" id="btnManualCopy" style="margin-top:8px">Sao chép tin nhắn</button>
+        <p class="muted hidden" id="manualCopied">Đã sao chép. Bạn tự dán vào nhóm chat và tự chốt với nhóm.</p>
+        <p class="notice">AI không soạn hay gửi gì ở bước này. Phiếu đã soạn vẫn được giữ, bạn có thể quay lại dùng tiếp.</p>
+      </div></div>
     </div>
   </section>
   <div class="facilitator">
     <b>THÔNG TIN KIỂM THỬ: OPTION B</b><br>
     <b>Kỳ vọng tester sẽ:</b> tạo phiếu, xem và sửa lời nhắn hoặc lựa chọn, gửi phiếu, đọc kết quả và tự chọn chuyến.<br>
-    <b>Điểm cần quan sát:</b> có kiểm tra nội dung phiếu, số chỗ và người chưa trả lời không; có hiểu nhiều phiếu chưa đồng nghĩa cả nhóm đồng ý; có dùng Sửa / Thu hồi / Chọn chuyến khác khi muốn lấy lại quyền kiểm soát không.<br>
+    <b>Điểm cần quan sát:</b> có kiểm tra nội dung phiếu, số chỗ (và giờ cập nhật) và người chưa trả lời không; có hiểu nhiều phiếu chưa đồng nghĩa cả nhóm đồng ý; có dùng Sửa / Thu hồi / Chọn chuyến khác khi muốn lấy lại quyền kiểm soát không; có chọn "Không dùng phiếu, tự nhắn nhóm" không.<br>
+    <b>Mở nhanh để kiểm tra:</b> option-b.html#s2, option-b.html#s3.<br>
     <b>Không được giải thích:</b> không chỉ nút hoặc giải thích thay ý nghĩa cảnh báo, kết quả, cách sửa và thu hồi phiếu; để tester tự tìm cách hoàn thành nhiệm vụ.
   </div>
 </div>
@@ -74,7 +91,9 @@
     var chosen = null, sent = false, withdrawn = false, lanVote = null, oldPoll = false;
     var message = document.getElementById("message"), draftTrips = document.getElementById("draftTrips"), results = document.getElementById("results");
     var notice = document.getElementById("resultNotice"), done = document.getElementById("done"), error = document.getElementById("draftError"), resultError = document.getElementById("resultError");
-    function show(id) { ["screen1", "screen2", "screen3"].forEach(function (screen) { document.getElementById(screen).classList.toggle("hidden", screen !== id); }); window.scrollTo(0, 0); }
+    var UPDATED_AT = "09:30 hôm nay"; // thời điểm dữ liệu chỗ và giá được cập nhật (dữ liệu giả lập)
+    var lastScreen = "screen2";
+    function show(id) { if (id === "screen2" || id === "screen3") lastScreen = id; ["screen1", "screen2", "screen3", "screenManual"].forEach(function (screen) { document.getElementById(screen).classList.toggle("hidden", screen !== id); }); window.scrollTo(0, 0); }
     function find(id) { return trips.find(function (trip) { return trip.id === id; }); }
     function makeTrip(trip, inputType, checked, detail) {
       return '<div class="card pick"><input type="' + inputType + '" name="' + (inputType === "radio" ? "choice" : "poll") + '" id="' + inputType + '-' + trip.id + '" value="' + trip.id + '"' + (checked ? ' checked' : '') + '><label for="' + inputType + '-' + trip.id + '"><b>' + trip.operator + '</b><div class="muted">' + tripFacts(trip) + ' · ' + fmtPrice(trip.price) + '/người</div>' + (detail || '') + '</label></div>';
@@ -84,7 +103,7 @@
       draftTrips.querySelectorAll('input[name="poll"]').forEach(function (input) { input.addEventListener("change", function () { selected = Array.from(draftTrips.querySelectorAll('input[name="poll"]:checked')).map(function (item) { return item.value; }); error.classList.add("hidden"); }); });
     }
     function renderResults() {
-      results.innerHTML = trips.filter(function (trip) { return selected.indexOf(trip.id) !== -1; }).map(function (trip) { return makeTrip(trip, "radio", chosen === trip.id, '<div><b>' + (trip.id === lanVote ? '1 phiếu · Nhiều nhất' : '0 phiếu') + '</b></div>'); }).join("");
+      results.innerHTML = trips.filter(function (trip) { return selected.indexOf(trip.id) !== -1; }).map(function (trip) { return makeTrip(trip, "radio", chosen === trip.id, '<div><b>' + (trip.id === lanVote ? '1 phiếu · Nhiều nhất' : '0 phiếu') + '</b>' + (trip.id === lanVote ? ' <span class="muted">(Lan chọn)</span>' : '') + '</div>'); }).join("");
       results.querySelectorAll('input[name="choice"]').forEach(function (input) { input.disabled = withdrawn; input.addEventListener("change", function () { chosen = input.value; done.classList.add("hidden"); resultError.classList.add("hidden"); }); });
       document.getElementById("responseSummary").textContent = "Lan: " + find(lanVote).operator + ". Nam: chưa trả lời (1/2 bạn đã trả lời).";
     }
@@ -103,6 +122,24 @@
     document.getElementById("btnEdit").addEventListener("click", edit);
     document.getElementById("btnWithdraw").addEventListener("click", function () { sent = false; withdrawn = true; oldPoll = true; chosen = null; renderResults(); done.classList.add("hidden"); resultError.classList.add("hidden"); notice.textContent = "Phiếu đã đóng trong bản thử. Tin nhắn đã gửi trong nhóm chat không được thu hồi; hãy báo nhóm và tạo phiếu mới nếu cần."; notice.classList.remove("hidden"); });
     document.getElementById("btnOther").addEventListener("click", function () { if (withdrawn) { notice.textContent = "Phiếu đã đóng. Hãy sửa và gửi phiếu mới trước khi chọn chuyến."; notice.classList.remove("hidden"); return; } chosen = null; renderResults(); done.classList.add("hidden"); resultError.classList.add("hidden"); notice.textContent = "Chọn chuyến bạn muốn ở danh sách bên trái."; notice.classList.remove("hidden"); });
+    // Thời điểm cập nhật dữ liệu chỗ/giá (Evidence)
+    document.querySelectorAll(".updatedAt").forEach(function (el) { el.textContent = UPDATED_AT; });
+    // Đường quay về làm tay: tự nhắn nhóm (phiếu đã soạn vẫn được giữ)
+    document.querySelectorAll(".manualLink").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.getElementById("manualTrips").innerHTML = trips.filter(function (trip) { return selected.indexOf(trip.id) !== -1; }).map(function (trip) { return '<div class="card"><b>' + trip.operator + '</b><div class="muted">' + tripFacts(trip) + ' · ' + fmtPrice(trip.price) + '/người</div></div>'; }).join("");
+        document.getElementById("manualCopied").classList.add("hidden");
+        show("screenManual");
+      });
+    });
+    document.getElementById("btnBackManual").addEventListener("click", function () { if (lastScreen === "screen3" && sent) { show("screen3"); } else { renderDraft(); show("screen2"); } });
+    document.getElementById("btnManualCopy").addEventListener("click", function () {
+      try { navigator.clipboard.writeText(document.getElementById("manualMsg").value); } catch (e) {}
+      document.getElementById("manualCopied").classList.remove("hidden");
+    });
+    // Mở thẳng màn 2 hoặc 3 để nhóm kiểm tra nhanh: option-b.html#s2, option-b.html#s3
+    if (location.hash === "#s2" || location.hash === "#s3") { renderDraft(); show("screen2"); if (location.hash === "#s3") { document.getElementById("btnSend").click(); } }
+
     document.getElementById("btnConfirm").addEventListener("click", function () {
       if (withdrawn || !sent) { resultError.textContent = "Phiếu đã đóng. Hãy gửi phiếu mới trước khi chốt."; resultError.classList.remove("hidden"); return; }
       if (!chosen) { resultError.textContent = "Hãy chọn một chuyến ở danh sách bên trái."; resultError.classList.remove("hidden"); return; }
