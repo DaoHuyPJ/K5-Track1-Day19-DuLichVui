@@ -68,7 +68,7 @@
 > Mỗi người **tự viết** đoạn của mình: option phụ trách, phần đóng góp vào Human–AI Decision Table, việc hỗ trợ đồng đội.
 
 ### Đào Quang Huy · 2A202603642
-………
+………-
 
 ### Vũ Văn Chủ · 2A202603873
 ………
