@@ -6,7 +6,7 @@
 |---|---|---|---|
 | **A** | Đào Quang Huy | ……… *(sau khi bật GitHub Pages: `…/prototype/option-a.html`)* | HTML/CSS/JS, kết quả AI dựng sẵn |
 | **B** | Vũ Văn Chủ | ……… | ……… |
-| **C** | Nhật Minh | ……… | ……… |
+| **C** | Hoàng Nhật Minh | ……… | ……… |
 
 **Trang bắt đầu (bối cảnh chung cho cả 3 option):** ……… *(sau khi bật GitHub Pages: `…/prototype/`)*. Mã nguồn: [`prototype/`](prototype/). Chạy trên máy: mở `prototype/index.html` bằng trình duyệt.
 

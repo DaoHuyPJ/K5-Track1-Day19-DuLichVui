@@ -1,10 +1,10 @@
-# Prototype Feedback Note · Nhật Minh (………)
+# Prototype Feedback Note · Hoàng Nhật Minh 2A202603992
 
 > **Đổi tên file này** thành `prototype-feedback-<mã học viên của Minh>.md` trước khi nộp.
 > Tự viết ngay sau phiên thử do mình điều phối. Ghi **hành vi thật** trước, diễn giải sau. Không bịa lời hay hành vi của tester.
 
-**Họ tên người phỏng vấn:** Nhật Minh · **Tester / Bối cảnh:** P3 · ………
-> ⚠️ **P3 không phải người được phỏng vấn ở Lab 17** (Minh vào nhóm từ Lab 19).
+**Họ tên người phỏng vấn:** Hoàng Nhật Minh · **Tester / Bối cảnh:** P3 · ………
+> **P3 không phải người được phỏng vấn ở Lab 17** (Minh vào nhóm từ Lab 18).
 
 **Thứ tự thử:** C → A → B
 **Câu hỏi bối cảnh và câu trả lời của tester:** ………

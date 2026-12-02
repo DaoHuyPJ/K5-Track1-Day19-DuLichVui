@@ -6,6 +6,6 @@
 |---|---|
 | Đào Quang Huy | 2A202603642 |
 | Vũ Văn Chủ | 2A202603873 |
-| Nhật Minh | ……… |
+| Hoàng Nhật Minh | 2A202603992 |
 
-> Nhật Minh vào nhóm từ Lab 19, không tham gia phỏng vấn ở Lab 17.
+> Nhật Minh vào nhóm từ Lab 18, không tham gia phỏng vấn ở Lab 17.
