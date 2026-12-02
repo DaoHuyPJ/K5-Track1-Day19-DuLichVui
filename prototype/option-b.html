@@ -7,8 +7,15 @@
 <link rel="stylesheet" href="common.css">
 </head>
 <body>
+<nav class="test-nav" aria-label="Điều hướng thử nghiệm">
+  <div class="inner">
+    <span class="label">Đang thử:</span><span class="current">Phương án B</span>
+    <span class="spacer"></span>
+    <a href="index.html">⟲ Về trang đầu</a>
+  </div>
+</nav>
 <div class="app">
-  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span><span class="tag">Phương án B</span></div>
+  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span></div>
 
   <!-- MÀN 1: BỐI CẢNH CHUNG (giữ nguyên, giống A và C) -->
   <section id="screen1">
@@ -23,7 +30,7 @@
     Dựng MÀN 2 (tương tác then chốt) và MÀN 3 (kết quả & quyết định) theo cột B trong three-option-design-sheet.md:
     - AI soạn phiếu bình chọn từ các chuyến đã chọn; người đặt xem, sửa, bỏ bớt lựa chọn rồi BẤM GỬI (AI không tự gửi).
     - AI đếm phiếu, đưa ra chuyến được chọn nhiều nhất; người đặt lấy chuyến đó hoặc chọn chuyến khác.
-    - Có minh chứng / cảnh báo chưa chắc chắn, nút Sửa / Huỷ / Hoàn tác, và nút "Về trang đầu".
+    - Có minh chứng / cảnh báo chưa chắc chắn (dùng class "notice warn"), nút chính dùng "btn primary lg", nút Sửa / Huỷ / Hoàn tác, và nút "Về trang đầu".
     Dùng chung common.css, common.js (FIXTURE, renderScenario, tripFacts, fmtPrice). Không đổi dữ liệu mẫu, không đổi màu riêng.
     Phiếu bình chọn và kết quả bình chọn của các bạn là dữ liệu dựng sẵn (canned), ví dụ Lan chọn chuyến X, Nam chưa trả lời.
   -->

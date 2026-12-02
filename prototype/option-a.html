@@ -16,8 +16,15 @@
 </style>
 </head>
 <body>
+<nav class="test-nav" aria-label="Điều hướng thử nghiệm">
+  <div class="inner">
+    <span class="label">Đang thử:</span><span class="current">Phương án A</span>
+    <span class="spacer"></span>
+    <a href="index.html">⟲ Về trang đầu</a>
+  </div>
+</nav>
 <div class="app">
-  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span><span class="tag">Phương án A</span></div>
+  <div class="topbar"><span class="brand">🚌 Đặt vé xe</span></div>
 
   <!-- MÀN 1: BỐI CẢNH CHUNG -->
   <section id="screen1">
@@ -30,7 +37,7 @@
       <div class="row"><span class="badge ai">Trợ lý AI</span></div>
       <p class="notice" id="aiNote">AI so sánh các chuyến bạn đã chọn (giờ, điểm đón, đánh giá nhà xe, giá) và gợi ý điểm đón tiện cho cả nhóm. <b>AI không nhắn nhóm, không giữ chỗ, không đặt vé.</b></p>
       <div class="row" style="margin-top:10px">
-        <button class="btn primary" id="btnCompare">So sánh các chuyến đã chọn</button>
+        <button class="btn primary lg" id="btnCompare">So sánh các chuyến đã chọn</button>
       </div>
       <div class="row" style="margin-top:8px">
         <span class="muted">Hoặc hỏi nhanh:</span>
@@ -52,14 +59,16 @@
 
     <div class="card">
       <p id="askLine"><b>Bạn có đồng ý với thứ tự này không?</b></p>
-      <div class="row">
-        <button class="btn primary" id="btnAgree">Đồng ý</button>
-        <button class="btn" id="btnReorder">Tự sắp xếp lại</button>
-        <button class="btn" id="btnUndo">Hoàn tác về thứ tự ban đầu</button>
-        <button class="btn" id="btnOff">Tắt gợi ý AI</button>
+      <div class="actions">
+        <button class="btn primary lg" id="btnAgree">✓ Đồng ý, chọn chuyến</button>
+        <div class="secondary-group">
+          <button class="btn" id="btnReorder">↕ Tự sắp xếp lại</button>
+          <button class="btn" id="btnUndo">↺ Hoàn tác</button>
+          <button class="btn" id="btnOff">Tắt gợi ý AI</button>
+        </div>
       </div>
-      <div class="row" style="margin-top:8px">
-        <button class="btn small" id="btnReport">Báo AI sai</button>
+      <div class="row" style="margin-top:12px">
+        <button class="btn small" id="btnReport">⚑ Báo AI sai</button>
         <span class="muted hidden" id="reported">Đã gửi phản hồi về hệ thống. Kết quả hiện tại không thay đổi, bạn có thể tự sửa thứ tự.</span>
       </div>
     </div>
@@ -82,9 +91,9 @@
       <p><span class="badge ok">Đã chọn</span> <b id="doneName"></b></p>
       <p class="muted">Các bước tiếp theo bạn tự làm: gửi tin cho nhóm, chờ mọi người đồng ý, rồi đặt vé với nhà xe.</p>
     </div>
-    <div class="row" style="margin-top:10px">
+    <div class="actions" style="margin-top:12px">
+      <button class="btn primary lg hidden" id="btnConfirm">✓ Chốt chuyến này</button>
       <button class="btn" id="btnBack">← Quay lại danh sách</button>
-      <button class="btn primary hidden" id="btnConfirm">Chốt chuyến này</button>
     </div>
   </section>
 
@@ -162,9 +171,9 @@
         (aiOn ? '<div class="reason">' + reasons[id] + "</div>" : "") + "</div>" + moves + "</div>";
     }).join("");
     var u = [];
-    if (order.indexOf("mp") >= 0) u.push("Nhà xe Minh Phát: <b>chưa chắc chắn</b> vì thiếu đánh giá từ khách đã đi.");
-    u.push("Điểm đón chung: <b>chưa chắc chắn</b> vì Nam chưa chia sẻ vị trí. Mới tính theo vị trí của Lan (Cầu Giấy).");
-    byId("uncertain").innerHTML = aiOn ? u.map(function (x) { return '<p class="notice"><span class="badge warn">Chưa chắc chắn</span> ' + x + "</p>"; }).join("") : "";
+    if (order.indexOf("mp") >= 0) u.push("<b>Chưa chắc chắn về Nhà xe Minh Phát:</b> thiếu đánh giá từ khách đã đi.");
+    u.push("<b>Chưa chắc chắn về điểm đón chung:</b> Nam chưa chia sẻ vị trí. AI mới tính theo vị trí của Lan (Cầu Giấy).");
+    byId("uncertain").innerHTML = aiOn ? u.map(function (x) { return '<p class="notice warn">' + x + "</p>"; }).join("") : "";
     byId("askLine").innerHTML = aiOn ? "<b>Bạn có đồng ý với thứ tự này không?</b>" : "<b>Đã tắt gợi ý AI.</b> Bạn tự sắp xếp và chọn.";
     Array.prototype.forEach.call(byId("rankList").querySelectorAll("[data-up]"), function (b) {
       b.addEventListener("click", function () { var i = +b.dataset.up; var x = order[i - 1]; order[i - 1] = order[i]; order[i] = x; renderRank(); });
@@ -174,7 +183,7 @@
     });
   }
 
-  byId("btnReorder").addEventListener("click", function () { reorderMode = !reorderMode; byId("btnReorder").textContent = reorderMode ? "Xong sắp xếp" : "Tự sắp xếp lại"; renderRank(); });
+  byId("btnReorder").addEventListener("click", function () { reorderMode = !reorderMode; byId("btnReorder").textContent = reorderMode ? "✓ Xong sắp xếp" : "↕ Tự sắp xếp lại"; renderRank(); });
   byId("btnUndo").addEventListener("click", function () { order = aiOrder.filter(function (id) { return pickedIds().indexOf(id) >= 0; }); renderRank(); });
   byId("btnOff").addEventListener("click", function () { aiOn = !aiOn; byId("btnOff").textContent = aiOn ? "Tắt gợi ý AI" : "Bật lại gợi ý AI"; if (!aiOn) reorderMode = true; renderRank(); });
   byId("btnReport").addEventListener("click", function () { byId("reported").classList.remove("hidden"); });
