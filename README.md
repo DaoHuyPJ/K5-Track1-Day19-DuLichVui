@@ -57,9 +57,11 @@
 
 | Option | Mức tự trị của AI | Cơ chế (tóm tắt) | Link |
 |---|---|---|---|
-| **A** | Thấp | ……… | ……… |
-| **B** | Trung bình | ……… | ……… |
-| **C** | Cao | ……… | ……… |
+| **A** | Thấp | Người đặt tự chọn chuyến, tự nhắn nhóm, tự chốt. AI chỉ so sánh các chuyến (giá, giờ, điểm đón) và gợi ý điểm đón chung **khi được hỏi** | ……… |
+| **B** | Trung bình | AI soạn **phiếu bình chọn** từ các chuyến người đặt đã lọc. Người đặt sửa rồi bấm gửi vào nhóm. AI đếm phiếu và đưa ra chuyến được chọn nhiều nhất, người đặt chốt | ……… |
+| **C** | Cao | Sau khi phiếu được gửi, AI **tự giữ chỗ tạm** cho chuyến hợp nhất và **tự nhắc** bạn chưa trả lời. Người đặt có thể huỷ giữ chỗ hoặc tắt nhắc, rồi chốt và thanh toán | ……… |
+
+Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ liệu mẫu (chuyến Hà Nội → Ba Vì cho 3 người, 3 nhà xe). Ở cả 3, **chốt chuyến và thanh toán luôn là việc của người đặt**.
 
 ---
 
