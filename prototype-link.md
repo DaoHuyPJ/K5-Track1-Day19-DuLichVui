@@ -6,7 +6,7 @@
 |---|---|---|---|
 | **A** | Đào Quang Huy | ……… | ……… |
 | **B** | Vũ Văn Chủ | ……… | ……… |
-| **C** | Nhật Minh | ……… | ……… |
+| **C** | Hoàng Nhật Minh | ……… | ……… |
 
 **Màn hình bối cảnh chung (dùng cho cả 3 option):** ………
 

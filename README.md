@@ -88,7 +88,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 |---|---|---|---|
 | Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) | A → B → C | ……… |
 | Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) | B → C → A | ……… |
-| Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | ……… |
+| Hoàng Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | ……… |
 
 ### 5.2 Tổng hợp 3 phiên
 *Bảng đầy đủ ở [group-feedback-synthesis.md](group-feedback-synthesis.md).*
