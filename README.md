@@ -88,7 +88,22 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
  Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đang chuẩn bị prototype Option B để nhóm thử chéo; sau đó tôi sẽ điều phối phiên thử với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
 
 ### Hoàng Nhật Minh · 2A202603992
-………
+*Vào nhóm từ Lab 19, không tham gia phỏng vấn ở Lab 17. Tester của Minh (P3) là người mới, không phải người được phỏng vấn ở Lab 17.*
+
+**Option phụ trách:** Option C. Sau khi phiếu đã gửi vào nhóm, nếu 24 giờ sau nhóm vẫn chưa trả lời đủ, AI tự giữ tạm chỗ ở chuyến được chọn nhiều nhất và tự nhắc bạn chưa trả lời. Người đặt theo dõi, có thể huỷ giữ chỗ, tắt nhắc hoặc đổi chuyến. Chốt chuyến và thanh toán do người đặt tự làm.
+
+**Đóng góp vào Human–AI Decision Table (cột C):**
+- *Expectation:* trước khi bật, có một thẻ nói rõ AI sẽ làm gì và khi nào (sau 24 giờ thì giữ chỗ và nhắc). Thẻ cũng nói rõ AI không làm gì: giữ chỗ chưa phải đã mua vé, chỉ giữ 15 phút rồi tự nhả, AI không thanh toán.
+- *Role & Agency:* AI hỏi một lần lúc bật: người đặt duyệt điều kiện và nội dung tin nhắc, vì tin đã gửi thì không thu lại được. Sau đó AI tự giữ chỗ và tự gửi tin nhắc đã duyệt, vì giữ chỗ không mất tiền và tự nhả. Khi không đủ căn cứ (phiếu hoà, quá ít người trả lời, chuyến không đủ chỗ) thì AI hỏi lại. AI không thanh toán, không chốt chuyến.
+- *Evidence:* nhật ký ghi từng việc AI đã làm kèm lý do, đồng hồ đếm ngược thời gian giữ, trạng thái từng bạn, nguyên văn tin đã nhắc, và cảnh báo khi chưa chắc chắn.
+- *Control & Recovery:* dừng chế độ tự động, huỷ giữ chỗ, đổi chuyến, tắt hoặc sửa tin nhắc. Hết giờ thì chỗ tự nhả nhưng phiếu vẫn còn. Tắt chế độ thì quay về làm tay như B hoặc A mà không mất dữ liệu.
+- Điền thêm Cost of Failure và phần rà soát dữ liệu của C. Chốt mốc 24 giờ, vì ở Lab 17 việc chốt kéo dài khoảng 2–3 ngày.
+
+**Prototype:** dựng [Option C](prototype/option-c.html) gồm 3 màn, dùng chung khung và dữ liệu mẫu của nhóm. Có tính đến trường hợp phiếu hoà: AI không tự giữ chỗ mà hỏi người đặt.
+
+**Hỗ trợ đồng đội:** bấm thử chéo Option A và B, tìm ra 2 chỗ tester có thể bị kẹt ở B: nút "Quay lại phiếu" ở màn 3 đóng luôn phiếu đã gửi, và cảnh báo chỗ của Ba Vì Xanh vẫn hiện khi chuyến này đã bị bỏ khỏi phiếu. Viết ghi chú điều phối cho Option C trong [prototype-link.md](prototype-link.md).
+
+*Có dùng Claude (Claude Code) để soạn nháp cột C, viết code Option C và soạn đoạn này từ các việc đã làm. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
 ---
 

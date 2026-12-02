@@ -13,3 +13,4 @@
 | Vũ Văn Chủ | Codex (OpenAI) | Chặng 4 | Dựng Option B trong khung chung, dùng dữ liệu `common.js`; viết các bước duyệt, gửi, tổng hợp phiếu và kiểm soát; cập nhật link và ghi chú điều phối | Bản thử dùng phản hồi giả lập, không gửi tin hay đặt vé thật; cần thử chéo và ghi lại lỗi thực tế nếu có. |
 | Hoàng Nhật Minh | Claude (Claude Code) | Chặng 3 | Soạn bản nháp cột Option C trong Human–AI Decision Table, Cost of Failure và rà soát dữ liệu ở `three-option-design-sheet.md` | AI không cho dữ liệu cụ thể, đã thêm số liệu cụ thể từ nghiên cứu |
 | Hoàng Nhật Minh | Claude (Claude Code) | Chặng 4 | Viết code HTML/CSS/JS cho Option C (`prototype/option-c.html`) theo cột C của Decision Table, dùng chung `common.css`/`common.js`; soạn ghi chú điều phối Option C; bấm thử A, B, C trên trình duyệt | ……… |
+| Hoàng Nhật Minh | Claude (Claude Code) | README mục 4 | Soạn nháp đoạn đóng góp của Minh từ các việc đã làm (cột C, prototype C, bấm thử chéo); Minh rà lại | ……… |
