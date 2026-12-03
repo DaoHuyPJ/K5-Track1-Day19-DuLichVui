@@ -85,22 +85,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 *Có dùng Claude (Claude Code) để hỏi gợi mở, viết code prototype và soạn khung file. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
 ### Vũ Văn Chủ · 2A202603873
-**Option phụ trách:** Option B. AI soạn phiếu bình chọn từ các chuyến người đặt đã lọc; người đặt xem, sửa rồi tự gửi vào nhóm; AI đếm phiếu và nêu chuyến được chọn nhiều nhất; người đặt tự chọn chuyến cuối cùng.
-
-**Đóng góp vào Human–AI Decision Table (cột B):**
-- *Expectation:* trước khi tạo phiếu, nói rõ AI chỉ soạn và tổng hợp phiếu; AI không tự gửi, không giữ chỗ, không chốt vé hay thanh toán, và phiếu không bảo đảm cả nhóm đồng ý hay chuyến còn đủ chỗ.
-- *Role & Agency:* AI soạn nháp khi người đặt bấm tạo phiếu và đếm phiếu khi có câu trả lời; người đặt duyệt, sửa, bấm gửi và tự chọn chuyến, kể cả chuyến khác chuyến nhiều phiếu nhất.
-- *Evidence:* hiện giờ chạy, điểm đón, giá, số chỗ, số phiếu từng chuyến, ai đã/chưa trả lời và thời điểm cập nhật dữ liệu; cảnh báo khi chưa đủ phản hồi, khi hoà phiếu, và khi Ba Vì Xanh chỉ còn vừa đủ 3 chỗ.
-- *Control & Recovery:* trước khi gửi thì sửa, bỏ bớt lựa chọn, tạo lại hoặc huỷ nháp; sau khi gửi thì chọn chuyến khác, gửi phiếu mới, hoặc quay về tự nhắn nhóm; có thể dừng mà không đặt vé.
-- Viết Cost of Failure và phần quyền riêng tư của B.
-
-**Prototype:** dựng [Option B](prototype/option-b.html) trong khung chung, dùng dữ liệu mẫu ở `common.js`; viết ghi chú điều phối cho B trong [prototype-link.md](prototype-link.md).
-
-**Kiểm thử:** điều phối phiên thử với P2 theo thứ tự B → C → A, ghi phiếu [prototype-feedback-2A202603873.md](prototype-feedback-2A202603873.md).
-
-**Hỗ trợ đồng đội:** qua phiên thử với P2, báo lại cho Minh 2 lỗi ở Option C (khi phiếu hoà, tin nhắc nói đang giữ chỗ trong khi màn hình báo chưa giữ; sau khi thanh toán vẫn hiện trạng thái giữ chỗ) và ghi lỗi "Quay lại phiếu" ở B để nhóm đưa vào phần tổng hợp.
-
-*Có dùng Codex (OpenAI) để soạn cột B và dựng prototype B; đoạn này do Claude soạn lại từ cột B, lịch sử commit và phiếu feedback của Chủ, Chủ đồng ý. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
+ Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đã hoàn thiện prototype Option B để nhóm thử chéo; sau đó tôi đã phỏng vấn prototype đó với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
 
 ### Hoàng Nhật Minh · 2A202603992
 *Vào nhóm từ Lab 18, không tham gia phỏng vấn ở Lab 17. Tester của Minh (P3) là người mới, không phải người được phỏng vấn ở Lab 17.*
