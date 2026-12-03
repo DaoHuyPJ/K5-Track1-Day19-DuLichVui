@@ -85,7 +85,18 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 *Có dùng Claude (Claude Code) để hỏi gợi mở, viết code prototype và soạn khung file. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
 ### Vũ Văn Chủ · 2A202603873
- Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đã hoàn thiện prototype Option B để nhóm thử chéo; sau đó tôi đã phỏng vấn prototype đó với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
+**Option phụ trách:** Option B. AI soạn và tổng hợp phiếu bình chọn; người đặt xem, sửa, bấm gửi và tự chọn chuyến cuối cùng.
+
+**Đóng góp vào Human–AI Decision Table (cột B):**
+
+- *Expectation:* mô tả AI soạn phiếu và tổng hợp câu trả lời; AI không tự gửi, giữ chỗ, chốt vé hay thanh toán.
+- *Role & Agency:* AI tạo bản nháp và đếm phiếu; người đặt duyệt, gửi và chọn chuyến cuối cùng, kể cả chuyến khác chuyến có nhiều phiếu nhất.
+- *Evidence:* thể hiện thông tin chuyến, số phiếu và số người đã hoặc chưa trả lời; cảnh báo khi chưa đủ phản hồi, đồng phiếu hoặc số chỗ và giá có thể thay đổi.
+- *Control & Recovery:* người đặt có thể sửa hoặc huỷ bản nháp, bỏ bớt lựa chọn, tạo phiếu mới hoặc quay lại tự nhắn nhóm; không hứa thu hồi tin đã gửi.
+
+**Prototype và kiểm thử:** Tôi dựng [Option B](prototype/option-b.html) trong khung chung với sự hỗ trợ của Codex; điều phối P2 thử B → C → A và ghi phản hồi thực tế trong [phiếu P2](prototype-feedback-2A202603873.md).
+
+**Hỗ trợ đồng đội:** Tôi ghi kết quả phiên P2 vào repo để nhóm tổng hợp, trong đó có việc P2 lúng túng khi quay lại phiếu B và trạng thái giữ chỗ, tin nhắc chưa khớp khi P2 thử C.
 
 ### Hoàng Nhật Minh · 2A202603992
 *Vào nhóm từ Lab 18, không tham gia phỏng vấn ở Lab 17. Tester của Minh (P3) là người mới, không phải người được phỏng vấn ở Lab 17.*

@@ -70,7 +70,7 @@
 ### Rà soát dữ liệu và phản hồi (nếu có liên quan)
 - **Tác động của phản hồi** (Like / Dislike có làm AI đổi ngay, lưu cho lần sau, hay chỉ gửi về đội kỹ thuật):
   - **Option A:** nút "Báo sai" gửi phản hồi về hệ thống (đội kỹ thuật) để sửa dữ liệu hoặc cách xếp; **không** làm thay đổi kết quả ngay trong phiên. Trong phiên, người đặt tự sửa bằng các nút ở dòng 4.
-  - **Option B:** ………
+  - **Option B:** Prototype không có nút Like / Dislike hay chức năng học sở thích. Kết quả bình chọn được mô phỏng theo các lựa chọn trong phiếu của phiên hiện tại; thao tác sửa hoặc huỷ chỉ thay đổi trạng thái trong bản thử, không gửi phản hồi về đội kỹ thuật hoặc lưu cho lần sau.
   - **Option C:** không có Like / Dislike, không học sở thích qua các lần dùng. Khi người đặt đổi chuyến giữ hoặc sửa tin nhắc, thay đổi chỉ có tác dụng trong lần đặt vé này.
 - **Quyền riêng tư** (dữ liệu cá nhân nào được dùng, người dùng có thể rút quyền hoặc xoá không):
   - **Option A:** ………
