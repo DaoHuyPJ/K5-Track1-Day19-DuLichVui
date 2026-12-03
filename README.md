@@ -115,7 +115,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 
 | Người điều phối | Tester | Thứ tự thử | Dữ kiện quan sát chính |
 |---|---|---|---|
-| Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) · thử từ xa bằng nhật ký tự động | A → B → C (thực tế: A, B mở nhanh rồi thoát; sau đó A → B → C) | A: bấm "So sánh", trả lời câu AI hỏi vị trí của Nam ("Mỹ Đình"), không bấm "Đồng ý". B: tạo, sửa, gửi lại phiếu, dùng "Chọn chuyến khác"; **bấm "Chốt chuyến đã chọn" 11 lần**. C: bật tự giữ chỗ, đổi chuyến, quay lại; không chốt, không huỷ giữ chỗ. Chọn **C**: *"vì có thể giữ chỗ đợi phản hồi từ bạn"*. Chi tiết: [prototype-feedback-2A202603642.md](prototype-feedback-2A202603642.md) |
+| Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) · **cách thử:** gửi link có session (`prototype/?session=1`) cho người dùng thử, đưa ra những câu hỏi, người dùng trả lời thật lòng và gửi lại câu trả lời; prototype tự ghi các nút đã bấm | A → B → C (thực tế: A, B mở nhanh rồi thoát; sau đó A → B → C) | A: bấm "So sánh", trả lời câu AI hỏi vị trí của Nam ("Mỹ Đình"), không bấm "Đồng ý". B: tạo, sửa, gửi lại phiếu, dùng "Chọn chuyến khác"; **bấm "Chốt chuyến đã chọn" 11 lần**. C: bật tự giữ chỗ, đổi chuyến, quay lại; không chốt, không huỷ giữ chỗ. Chọn **C**: *"vì có thể giữ chỗ đợi phản hồi từ bạn"*. Chi tiết: [prototype-feedback-2A202603642.md](prototype-feedback-2A202603642.md) |
 | Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) | B → C → A | Quan sát tất cả các thao tác của P2 với cả 3 prototype , hỏi trực tiếp P2 và yêu cầu P2 đưa ra câu trả lời thật lòng nhất .  |
 | Hoàng Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | ……… |
 
