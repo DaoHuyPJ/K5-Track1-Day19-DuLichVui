@@ -21,7 +21,7 @@
 1. **OBSERVED** (tester nói nguyên văn gì, bấm gì): Khi P2 thử B, cảnh báo Ba Vì Xanh vẫn xuất hiện sau khi P2 bỏ chuyến; P2 bấm quay lại thì phiếu cũ bị đóng trước khi thông báo xuất hiện. Khi P2 thử C, tin nhắc nói đã giữ chỗ trong khi màn hình báo chưa giữ. Khi P2 bấm quay lại ở A, màn hình trở về bước chọn chuyến ban đầu.
 2. **INTERPRETED** (nhóm suy đoán vì sao): Các phương án đã chú ý đến quyền kiểm soát, nhưng thông tin trạng thái và tác động của nút chưa nhất quán. Khi P2 được yêu cầu tin AI để tổng hợp, nhắc bạn hoặc giữ chỗ, những điểm không nhất quán này có thể làm họ khó biết việc gì đã thực sự xảy ra.
 3. **DECIDED — NEXT CHANGE** (sẽ sửa gì ở vòng sau): Sửa tin nhắc của C để nội dung luôn phản ánh đúng trạng thái giữ chỗ, đặc biệt ở trường hợp phiếu hòa.
-Lý do: tin nhắc sai trạng thái là thông tin AI giả lập gửi thay người đặt cho người khác. Với phần anh Chủ phụ trách, tôi đề xuất ưu tiên tiếp theo là sửa hành vi “Quay lại phiếu” ở B.
+Lý do: tin nhắc sai trạng thái là thông tin AI giả lập gửi thay người đặt cho người khác. Với phần tôi phụ trách (Option B), tôi đề xuất ưu tiên tiếp theo là sửa hành vi “Quay lại phiếu” ở B.
 4. **STILL UNPROVEN** (điều chưa đủ dữ liệu sau 1 người thử): 
 P2 có nhận ra hoặc bị ảnh hưởng bởi các điểm tôi nêu hay không.
 Người dùng có tin tưởng để AI giữ chỗ và nhắn bạn bè thay mình hay không.

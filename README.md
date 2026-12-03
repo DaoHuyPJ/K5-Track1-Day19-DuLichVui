@@ -85,7 +85,22 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 *Có dùng Claude (Claude Code) để hỏi gợi mở, viết code prototype và soạn khung file. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
 ### Vũ Văn Chủ · 2A202603873
- Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đã hoàn thiện prototype Option B để nhóm thử chéo; sau đó tôi đã phỏng vấn prototype đó với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
+**Option phụ trách:** Option B. AI soạn phiếu bình chọn từ các chuyến người đặt đã lọc; người đặt xem, sửa rồi tự gửi vào nhóm; AI đếm phiếu và nêu chuyến được chọn nhiều nhất; người đặt tự chọn chuyến cuối cùng.
+
+**Đóng góp vào Human–AI Decision Table (cột B):**
+- *Expectation:* trước khi tạo phiếu, nói rõ AI chỉ soạn và tổng hợp phiếu; AI không tự gửi, không giữ chỗ, không chốt vé hay thanh toán, và phiếu không bảo đảm cả nhóm đồng ý hay chuyến còn đủ chỗ.
+- *Role & Agency:* AI soạn nháp khi người đặt bấm tạo phiếu và đếm phiếu khi có câu trả lời; người đặt duyệt, sửa, bấm gửi và tự chọn chuyến, kể cả chuyến khác chuyến nhiều phiếu nhất.
+- *Evidence:* hiện giờ chạy, điểm đón, giá, số chỗ, số phiếu từng chuyến, ai đã/chưa trả lời và thời điểm cập nhật dữ liệu; cảnh báo khi chưa đủ phản hồi, khi hoà phiếu, và khi Ba Vì Xanh chỉ còn vừa đủ 3 chỗ.
+- *Control & Recovery:* trước khi gửi thì sửa, bỏ bớt lựa chọn, tạo lại hoặc huỷ nháp; sau khi gửi thì chọn chuyến khác, gửi phiếu mới, hoặc quay về tự nhắn nhóm; có thể dừng mà không đặt vé.
+- Viết Cost of Failure và phần quyền riêng tư của B.
+
+**Prototype:** dựng [Option B](prototype/option-b.html) trong khung chung, dùng dữ liệu mẫu ở `common.js`; viết ghi chú điều phối cho B trong [prototype-link.md](prototype-link.md).
+
+**Kiểm thử:** điều phối phiên thử với P2 theo thứ tự B → C → A, ghi phiếu [prototype-feedback-2A202603873.md](prototype-feedback-2A202603873.md).
+
+**Hỗ trợ đồng đội:** qua phiên thử với P2, báo lại cho Minh 2 lỗi ở Option C (khi phiếu hoà, tin nhắc nói đang giữ chỗ trong khi màn hình báo chưa giữ; sau khi thanh toán vẫn hiện trạng thái giữ chỗ) và ghi lỗi "Quay lại phiếu" ở B để nhóm đưa vào phần tổng hợp.
+
+*Có dùng Codex (OpenAI) để soạn cột B và dựng prototype B; đoạn này do Claude soạn lại từ cột B, lịch sử commit và phiếu feedback của Chủ, Chủ đồng ý. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
 ### Hoàng Nhật Minh · 2A202603992
 *Vào nhóm từ Lab 18, không tham gia phỏng vấn ở Lab 17. Tester của Minh (P3) là người mới, không phải người được phỏng vấn ở Lab 17.*
@@ -116,7 +131,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 | Người điều phối | Tester | Thứ tự thử | Dữ kiện quan sát chính |
 |---|---|---|---|
 | Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) · **cách thử:** gửi link có session (`prototype/?session=1`) cho người dùng thử, đưa ra những câu hỏi, người dùng trả lời thật lòng và gửi lại câu trả lời; prototype tự ghi các nút đã bấm | A → B → C (thực tế: A, B mở nhanh rồi thoát; sau đó A → B → C) | A: bấm "So sánh", trả lời câu AI hỏi vị trí của Nam ("Mỹ Đình"), không bấm "Đồng ý". B: tạo, sửa, gửi lại phiếu, dùng "Chọn chuyến khác"; **bấm "Chốt chuyến đã chọn" 11 lần**. C: bật tự giữ chỗ, đổi chuyến, quay lại; không chốt, không huỷ giữ chỗ. Chọn **C**: *"vì có thể giữ chỗ đợi phản hồi từ bạn"*. Chi tiết: [prototype-feedback-2A202603642.md](prototype-feedback-2A202603642.md) |
-| Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) | B → C → A | Quan sát tất cả các thao tác của P2 với cả 3 prototype , hỏi trực tiếp P2 và yêu cầu P2 đưa ra câu trả lời thật lòng nhất .  |
+| Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) · quan sát trực tiếp | B → C → A | B: bấm "Tạo phiếu bình chọn"; dùng sửa và thu hồi phiếu; bấm "Quay lại phiếu" thì phiếu cũ bị đóng mà không báo trước, P2 lúng túng và người điều phối phải giải thích. C: dùng huỷ giữ chỗ; khi phiếu hoà, tin nhắc nói đang giữ chỗ trong khi màn hình báo chưa giữ; sau khi thanh toán vẫn hiện trạng thái giữ chỗ. A: bấm "So sánh", dùng đổi thứ tự và hoàn tác. Tạm chọn **B**: chấp nhận thêm bước duyệt và gửi phiếu để thấy phản hồi của nhóm. Chi tiết: [prototype-feedback-2A202603873.md](prototype-feedback-2A202603873.md) |
 | Hoàng Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | C: hỏi "Chỗ đã được giữ chưa"; bấm thanh toán khoảng 3 giây sau khi màn giữ chỗ hiện, dù có cảnh báo "Nam chưa xác nhận"; sau thanh toán màn giữ chỗ vẫn hiện đang giữ. A: hỏi "Muốn đặt chuyến xe thì cần làm như thế nào". B: bấm "Chốt chuyến đã chọn" 4 lần với 3 chuyến. Chọn **B**: sẵn sàng bỏ giữ chỗ và so sánh để dùng dễ hơn. Chi tiết: [prototype-feedback-2A202603992.md](prototype-feedback-2A202603992.md) |
 
 ### 5.2 Tổng hợp 3 phiên
