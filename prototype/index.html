@@ -25,6 +25,8 @@
   <div id="trips"></div>
   <p class="muted">Người điều phối sẽ cho bạn biết thử phương án nào trước. Chọn phương án ở thanh trên cùng.</p>
 
+  <div id="sessionPanel"></div>
+
   <div class="facilitator">
     <b>Ghi chú điều phối (tester không thấy):</b> thứ tự thử: tester của Huy A→B→C · tester của Chủ B→C→A · tester của Minh C→A→B.
     Đọc lời mở đầu chuẩn, hỏi câu bối cảnh, giao nhiệm vụ "chốt được một chuyến mà cả nhóm cùng đồng ý". Không chỉ vào nút bấm.
@@ -34,6 +36,7 @@
 <script>
   renderScenario(document.getElementById("scenario"));
   renderTripList(document.getElementById("trips"));
+  if (window.renderSessionPanel) renderSessionPanel(document.getElementById("sessionPanel"));
 </script>
 </body>
 </html>
