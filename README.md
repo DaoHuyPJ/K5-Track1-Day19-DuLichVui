@@ -122,9 +122,12 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 ### 5.2 Tổng hợp 3 phiên
 *Bảng đầy đủ ở [group-feedback-synthesis.md](group-feedback-synthesis.md).*
 
-**Next Change:** ………
+**Next Change:** Ngay sau mỗi hành động quan trọng, hiện rõ trạng thái mới: bấm chốt xong thì nút khoá lại và hiện "Đã chốt Ba Vì Xanh"; thanh toán xong thì màn C đổi thành "Đã thanh toán, không còn giữ chỗ"; tin nhắc nói đúng với trạng thái thật trên màn hình. Lý do: cả 3 người đều vấp đúng chỗ này, và đây cũng là đề xuất của cả Huy, Chủ và Minh, mỗi người nhìn từ một option.
 
-**Still Unproven:** ………
+**Still Unproven:**
+- **Người đặt vé có thật sự tin để AI giữ chỗ hay không** (ẩn số chính). P1 chọn C nhưng chưa từng chốt hay huỷ giữ chỗ ở C. P3 thanh toán sau 3 giây, không rõ có đọc cảnh báo "Nam chưa xác nhận" hay không.
+- **Chờ bạn xác nhận có thật làm mất chỗ không** (ẩn số phụ). Cả 3 phiên đều dùng dữ liệu giả, chưa phiên nào kiểm chứng được điều này.
+- *Giới hạn của chính các phiên thử:* P1 thử từ xa nên không quan sát được tester nghĩ gì. P3 là tester mới, chưa phỏng vấn ở Lab 17.
 
 ---
 

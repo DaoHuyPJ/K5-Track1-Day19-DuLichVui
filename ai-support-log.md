@@ -15,3 +15,4 @@
 | Hoàng Nhật Minh | Claude (Claude Code) | Chặng 3 | Soạn bản nháp cột Option C trong Human–AI Decision Table, Cost of Failure và rà soát dữ liệu ở `three-option-design-sheet.md` | AI không cho dữ liệu cụ thể, đã thêm số liệu cụ thể từ nghiên cứu |
 | Hoàng Nhật Minh | Claude (Claude Code) | Chặng 4 | Viết code HTML/CSS/JS cho Option C (`prototype/option-c.html`) theo cột C của Decision Table, dùng chung `common.css`/`common.js`; soạn ghi chú điều phối Option C; bấm thử A, B, C trên trình duyệt | ……… |
 | Hoàng Nhật Minh | Claude (Claude Code) | README mục 4 | Soạn nháp đoạn đóng góp của Minh từ các việc đã làm (cột C, prototype C, bấm thử chéo); Minh rà lại | ……… |
+| Đào Quang Huy | Claude (Claude Code) | Chặng 6 · Tổng hợp nhóm | Đối chiếu dữ kiện từ 3 phiếu feedback với ý kiến của nhóm để điền cột Pattern, Next Change và Still Unproven | Không ghi nhận lỗi đáng kể |
