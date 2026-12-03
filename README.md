@@ -117,7 +117,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 |---|---|---|---|
 | Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) · **cách thử:** gửi link có session (`prototype/?session=1`) cho người dùng thử, đưa ra những câu hỏi, người dùng trả lời thật lòng và gửi lại câu trả lời; prototype tự ghi các nút đã bấm | A → B → C (thực tế: A, B mở nhanh rồi thoát; sau đó A → B → C) | A: bấm "So sánh", trả lời câu AI hỏi vị trí của Nam ("Mỹ Đình"), không bấm "Đồng ý". B: tạo, sửa, gửi lại phiếu, dùng "Chọn chuyến khác"; **bấm "Chốt chuyến đã chọn" 11 lần**. C: bật tự giữ chỗ, đổi chuyến, quay lại; không chốt, không huỷ giữ chỗ. Chọn **C**: *"vì có thể giữ chỗ đợi phản hồi từ bạn"*. Chi tiết: [prototype-feedback-2A202603642.md](prototype-feedback-2A202603642.md) |
 | Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) | B → C → A | Quan sát tất cả các thao tác của P2 với cả 3 prototype , hỏi trực tiếp P2 và yêu cầu P2 đưa ra câu trả lời thật lòng nhất .  |
-| Hoàng Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | ……… |
+| Hoàng Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | C: hỏi "Chỗ đã được giữ chưa"; bấm thanh toán khoảng 3 giây sau khi màn giữ chỗ hiện, dù có cảnh báo "Nam chưa xác nhận"; sau thanh toán màn giữ chỗ vẫn hiện đang giữ. A: hỏi "Muốn đặt chuyến xe thì cần làm như thế nào". B: bấm "Chốt chuyến đã chọn" 4 lần với 3 chuyến. Chọn **B**: sẵn sàng bỏ giữ chỗ và so sánh để dùng dễ hơn. Chi tiết: [prototype-feedback-2A202603992.md](prototype-feedback-2A202603992.md) |
 
 ### 5.2 Tổng hợp 3 phiên
 *Bảng đầy đủ ở [group-feedback-synthesis.md](group-feedback-synthesis.md).*
