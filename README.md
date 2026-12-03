@@ -115,7 +115,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 
 | Người điều phối | Tester | Thứ tự thử | Dữ kiện quan sát chính |
 |---|---|---|---|
-| Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) | A → B → C | ……… |
+| Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) · thử từ xa bằng nhật ký tự động | A → B → C (thực tế: A, B mở nhanh rồi thoát; sau đó A → B → C) | A: bấm "So sánh", trả lời câu AI hỏi vị trí của Nam ("Mỹ Đình"), không bấm "Đồng ý". B: tạo, sửa, gửi lại phiếu, dùng "Chọn chuyến khác"; **bấm "Chốt chuyến đã chọn" 11 lần**. C: bật tự giữ chỗ, đổi chuyến, quay lại; không chốt, không huỷ giữ chỗ. Chọn **C**: *"vì có thể giữ chỗ đợi phản hồi từ bạn"*. Chi tiết: [prototype-feedback-2A202603642.md](prototype-feedback-2A202603642.md) |
 | Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) | B → C → A | Quan sát tất cả các thao tác của P2 với cả 3 prototype , hỏi trực tiếp P2 và yêu cầu P2 đưa ra câu trả lời thật lòng nhất .  |
 | Hoàng Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | ……… |
 
@@ -132,6 +132,6 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 
 *Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
-- **Công cụ và người dùng:** ………
-- **AI hỗ trợ hiệu quả ở khâu:** ………
-- **Điểm AI sai hoặc hời hợt, nhóm đã tự sửa:** ………
+- **Công cụ và người dùng:** Claude (Claude Code): Đào Quang Huy, Hoàng Nhật Minh · Codex (OpenAI): Vũ Văn Chủ.
+- **AI hỗ trợ hiệu quả ở khâu:** hỏi gợi mở để thành viên tự chốt Hypothesis, 3 option và cột A của Decision Table; viết code HTML/CSS/JS cho 3 prototype và khung dùng chung; soạn kịch bản thử nghiệm theo đề; làm chế độ thử từ xa tự ghi thao tác khi không gặp trực tiếp được tester.
+- **Điểm AI sai hoặc hời hợt, nhóm đã tự sửa:** dữ liệu mẫu ban đầu ghi "còn 2 chỗ" cho nhóm 3 người (đã đổi thành 3 chỗ); bố cục prototype ban đầu rối, phải lăn chuột, nút quay lại nhỏ và đặt sai chỗ (Huy góp ý từng điểm, đã sửa); bản nháp kịch bản test bỏ sót 6 quy tắc điều phối, 3 câu cứu hộ và lưu ý khi tester chưa từng trải qua bối cảnh (đã bổ sung theo đề); bản B đầu tiên nằm ngoài khung chung (đã chuyển vào `prototype/option-b.html`); bản nháp cột C thiếu số liệu cụ thể (Minh đã thêm). Chi tiết từng người ở [ai-support-log.md](ai-support-log.md).
