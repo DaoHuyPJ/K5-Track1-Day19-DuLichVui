@@ -85,7 +85,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 *Có dùng Claude (Claude Code) để hỏi gợi mở, viết code prototype và soạn khung file. Chi tiết ở [ai-support-log.md](ai-support-log.md).*
 
 ### Vũ Văn Chủ · 2A202603873
- Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đang chuẩn bị prototype Option B để nhóm thử chéo; sau đó tôi sẽ điều phối phiên thử với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
+ Tôi phụ trách Option B — AI hỗ trợ soạn và tổng hợp phiếu bình chọn, còn người đặt tự duyệt, gửi và chọn chuyến. Tôi đã rà phần Option B trong Human–AI Decision Table, tập trung vào giới hạn của AI, căn cứ tổng hợp và cách người đặt sửa hoặc quay lại làm thủ công. Tôi đã hoàn thiện prototype Option B để nhóm thử chéo; sau đó tôi đã phỏng vấn prototype đó với P2 theo thứ tự B → C → A và ghi lại phản hồi thực tế. Phần hỗ trợ đồng đội sẽ bổ sung sau khi thực hiện.
 
 ### Hoàng Nhật Minh · 2A202603992
 *Vào nhóm từ Lab 18, không tham gia phỏng vấn ở Lab 17. Tester của Minh (P3) là người mới, không phải người được phỏng vấn ở Lab 17.*
@@ -116,7 +116,7 @@ Cả 3 option dùng chung người dùng, tình huống, nhiệm vụ và dữ l
 | Người điều phối | Tester | Thứ tự thử | Dữ kiện quan sát chính |
 |---|---|---|---|
 | Đào Quang Huy | P1 (đã phỏng vấn ở Lab 17) | A → B → C | ……… |
-| Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) | B → C → A | ……… |
+| Vũ Văn Chủ | P2 (đã phỏng vấn ở Lab 17) | B → C → A | Quan sát tất cả các thao tác của P2 với cả 3 prototype , hỏi trực tiếp P2 và yêu cầu P2 đưa ra câu trả lời thật lòng nhất .  |
 | Hoàng Nhật Minh | P3 (**tester mới**, không phải người được phỏng vấn ở Lab 17) | C → A → B | ……… |
 
 ### 5.2 Tổng hợp 3 phiên
